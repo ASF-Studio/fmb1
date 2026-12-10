@@ -50,7 +50,6 @@ button:hover:not(:disabled){filter:brightness(.95)}
 .tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 .list{display:grid;gap:12px;margin-top:12px}
 .item-card{border:1px solid var(--border);border-radius:8px;padding:14px;background:var(--background);transition:border-color .2s}
-.item-card.new-flash{border:2px solid var(--gold);background:#fffdf5}
 .idea-text{font-size:14px;line-height:1.8;white-space:pre-wrap;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:10px 12px;margin:10px 0}
 .meta-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .btn-group{display:flex;gap:6px;flex-wrap:wrap}
@@ -91,12 +90,12 @@ button:hover:not(:disabled){filter:brightness(.95)}
 </header>
 
 <main>
- <!-- شاشة دخول الإدارة -->
+ <!-- شاشة دخول الإدارة برقم عزوز السري -->
  <div id="login-view" class="panel login-wrap">
   <h2>دخول لوحة الإدارة</h2>
-  <p class="muted">أدخل الرقم السري لحساب الإدارة (ماما) لاستقبال الطلبات وإدارة الكوبونات.</p>
+  <p class="muted">أدخل الرقم السري الخاص بحساب <strong>عزوز</strong> لاستقبال الطلبات وإدارة الكوبونات.</p>
   <form id="login-form">
-   <input id="admin-pin" type="password" inputmode="numeric" placeholder="الرقم السري للإدارة" autocomplete="current-password" required>
+   <input id="admin-pin" type="password" inputmode="numeric" placeholder="الرقم السري لعزوز" autocomplete="current-password" required>
    <button id="login-submit" class="full" type="submit" disabled>دخول لوحة الإدارة</button>
   </form>
   <p id="login-note" class="muted" style="margin-top:10px">جاري الاتصال بقاعدة البيانات…</p>
@@ -215,20 +214,24 @@ function playDing(){
 
 const defaults = () => ({
  users:{
+  mama:{username:"mama",display_name:"ماما",balance:0,points:0,is_blocked:false,pin:"1111"},
   azooz:{username:"azooz",display_name:"عزوز",balance:0,points:0,is_blocked:false,pin:"1111"},
   sahab:{username:"sahab",display_name:"سحاب",balance:0,points:0,is_blocked:false,pin:"1111"}
  },
- mama:{pin:"1111"},sessions:{},done:[],orders:[],coupons:[],v:2
+ mama:{pin:"1111"},sessions:{},done:[],orders:[],coupons:[],usedCoupons:[],v:2
 });
 
 function ensureData(d){
  const base = (d && typeof d === "object") ? d : defaults();
  base.users = (base.users && typeof base.users === "object") ? base.users : defaults().users;
- base.mama = (base.mama && typeof base.mama === "object") ? base.mama : {pin:"1111"};
+ if(!base.users.azooz){
+  base.users.azooz = {username:"azooz",display_name:"عزوز",balance:0,points:0,is_blocked:false,pin:"1111"};
+ }
  base.sessions = (base.sessions && typeof base.sessions === "object") ? base.sessions : {};
  base.done = Array.isArray(base.done) ? base.done : [];
  base.orders = Array.isArray(base.orders) ? base.orders : [];
  base.coupons = Array.isArray(base.coupons) ? base.coupons : [];
+ base.usedCoupons = Array.isArray(base.usedCoupons) ? base.usedCoupons : [];
  return base;
 }
 
@@ -270,6 +273,12 @@ function tx(fn){
  return (navigator.locks && navigator.locks.request) ? navigator.locks.request("family_bank_lock", go) : go();
 }
 
+function hasAzoozSession(d, s){
+ if(!s || !s.token || s.username !== "azooz") return false;
+ const sess = d.sessions?.[s.token];
+ return !!(sess && sess.role === "admin" && sess.username === "azooz");
+}
+
 function checkIncomingOrders(orders){
  const currentIds = new Set(orders.map((o,i)=>String(o.id ?? ('idx_'+i))));
  if(firstLoad){
@@ -304,7 +313,6 @@ function render(){
  $('stat-pending').textContent = String(orders.filter(o=>o.status!=='done').length);
  $('stat-coupons').textContent = String(coupons.filter(c=>c.active!==false).length);
 
- // تصفية الطلبات
  const q = searchQuery.trim().toLowerCase();
  const filtered = [...orders].reverse().filter(o=>{
   if(filterMode === 'pending' && o.status === 'done') return false;
@@ -382,7 +390,7 @@ function render(){
 
    const meta = document.createElement('div');
    meta.className = 'meta-row';
-   const sender = o.by === 'admin' ? 'ماما (الإدارة)' : (dbData.users?.[o.by]?.display_name || o.by || 'مستخدم');
+   const sender = dbData.users?.[o.by]?.display_name || o.by || 'مستخدم';
    meta.textContent = `المرسل: ${sender} • التاريخ: ${fmtDate(o.at)}`;
 
    card.append(top, body, meta);
@@ -390,7 +398,6 @@ function render(){
   }));
  }
 
- // عرض الكوبونات
  if(!coupons.length){
   $('coupons-list').innerHTML = '<p class="muted">لا توجد كوبونات مضافة بعد.</p>';
  }else{
@@ -450,14 +457,13 @@ async function sync(){
   $('login-submit').disabled = false;
   $('login-note').hidden = true;
 
-  // التحقق من استمرار الجلسة المحفوظة
-  if(session && (!dbData.sessions || !dbData.sessions[session.token] || dbData.sessions[session.token].role !== 'admin')){
+  if(session && !hasAzoozSession(dbData, session)){
    session = null;
    store.del(SESSION_KEY);
   }
   checkIncomingOrders(dbData.orders);
   render();
- }catch(e){
+ }catch{
   $('conn-badge').textContent = 'تعذر الاتصال';
   $('conn-badge').classList.add('offline');
  }
@@ -468,8 +474,7 @@ async function toggleOrderStatus(orderId){
  busy = true; render();
  try{
   const r = await tx(d=>{
-   const s = d.sessions?.[session.token];
-   if(!s || s.role !== 'admin') fail("انتهت الجلسة، سجّل الدخول مجددًا");
+   if(!hasAzoozSession(d, session)) fail("انتهت الجلسة، سجّل الدخول مجددًا");
    const target = d.orders.find((o,i)=>String(o.id ?? ('idx_'+i)) === orderId);
    if(!target) fail("الطلب غير موجود");
    target.status = target.status === 'done' ? 'pending' : 'done';
@@ -488,8 +493,7 @@ async function deleteOrder(orderId){
  busy = true; render();
  try{
   const r = await tx(d=>{
-   const s = d.sessions?.[session.token];
-   if(!s || s.role !== 'admin') fail("انتهت الجلسة، سجّل الدخول مجددًا");
+   if(!hasAzoozSession(d, session)) fail("انتهت الجلسة، سجّل الدخول مجددًا");
    const before = d.orders.length;
    d.orders = d.orders.filter((o,i)=>String(o.id ?? ('idx_'+i)) !== orderId);
    if(d.orders.length === before) fail("الطلب غير موجود");
@@ -509,11 +513,15 @@ async function toggleCoupon(code){
  busy = true; render();
  try{
   const r = await tx(d=>{
-   const s = d.sessions?.[session.token];
-   if(!s || s.role !== 'admin') fail("انتهت الجلسة");
+   if(!hasAzoozSession(d, session)) fail("انتهت الجلسة");
    const cp = d.coupons.find(c=>String(c.code).toUpperCase() === String(code).toUpperCase());
    if(!cp) fail("الكوبون غير موجود");
-   cp.active = cp.active === false ? true : false;
+   const nextActive = cp.active === false ? true : false;
+   cp.active = nextActive;
+   if(nextActive && (cp.code === "2027" || cp.code === "ASF")){
+    d.usedCoupons = d.usedCoupons.filter(x=>x !== cp.code);
+    cp.uses = 0;
+   }
   });
   dbData = r.d;
   notify('تم تحديث حالة الكوبون');
@@ -529,9 +537,10 @@ async function deleteCoupon(code){
  busy = true; render();
  try{
   const r = await tx(d=>{
-   const s = d.sessions?.[session.token];
-   if(!s || s.role !== 'admin') fail("انتهت الجلسة");
-   d.coupons = d.coupons.filter(c=>String(c.code).toUpperCase() !== String(code).toUpperCase());
+   if(!hasAzoozSession(d, session)) fail("انتهت الجلسة");
+   const target = String(code).toUpperCase();
+   d.coupons = d.coupons.filter(c=>String(c.code).toUpperCase() !== target);
+   d.usedCoupons = d.usedCoupons.filter(x=>String(x).toUpperCase() !== target);
   });
   dbData = r.d;
   notify('تم حذف الكوبون');
@@ -549,16 +558,18 @@ $('login-form').addEventListener('submit', async e=>{
  $('login-submit').disabled = true;
  try{
   const r = await tx(d=>{
-   if(String(pin) !== String((d.mama||{}).pin)) fail("الرقم السري غير صحيح");
+   const azooz = d.users?.azooz;
+   if(!azooz || String(pin) !== String(azooz.pin)) fail("الرقم السري الخاص بعزوز غير صحيح");
+   if(azooz.is_blocked) fail("حساب عزوز موقوف");
    const token = crypto.randomUUID();
-   d.sessions[token] = {role:"admin", username:""};
-   return {role:"admin", token};
+   d.sessions[token] = {role:"admin", username:"azooz"};
+   return {role:"admin", username:"azooz", token};
   });
   session = r.res;
   dbData = r.d;
   store.set(SESSION_KEY, JSON.stringify(session));
   $('admin-pin').value = '';
-  notify('مرحبًا بك في لوحة الإدارة');
+  notify('مرحبًا بك يا عزوز في لوحة الإدارة');
   render();
  }catch(err){
   notify(err.message || 'تعذر تسجيل الدخول', 'error');
@@ -593,9 +604,9 @@ $('coupon-form').addEventListener('submit', async e=>{
   const maxUses = maxRaw ? Math.max(1, Math.floor(Number(maxRaw))) : null;
 
   const r = await tx(d=>{
-   const s = d.sessions?.[session.token];
-   if(!s || s.role !== 'admin') fail("انتهت الجلسة");
+   if(!hasAzoozSession(d, session)) fail("انتهت الجلسة");
    d.coupons = d.coupons.filter(c=>String(c.code).toUpperCase() !== code);
+   d.usedCoupons = d.usedCoupons.filter(x=>String(x).toUpperCase() !== code);
    d.coupons.push({code, type, value:r3(value), active:true, uses:0, maxUses});
   });
   dbData = r.d;
@@ -628,13 +639,11 @@ $('order-search').addEventListener('input', e=>{
 
 $('refresh-btn').addEventListener('click', ()=> sync());
 
-// استرجاع الجلسة السابقة إن وجدت
 try{
  const saved = JSON.parse(store.get(SESSION_KEY) || "null");
- if(saved && saved.token && saved.role === 'admin') session = saved;
+ if(saved && saved.token && saved.role === 'admin' && saved.username === 'azooz') session = saved;
 }catch{}
 
-// الاشتراك اللحظي عبر Supabase Realtime + فحص دوري كل 5 ثوانٍ
 if(sb){
  sb.channel('bank-admin-live')
    .on('postgres_changes', {event:'UPDATE', schema:'public', table:'bank', filter:'id=eq.1'}, ()=> sync())
