@@ -2,655 +2,146 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>لوحة الإدارة والطلبات — مسعّر الأفكار</title>
-<meta name="description" content="لوحة إدارة الطلبات الواردة وكوبونات الخصم المربوطة ببنك العائلة.">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إرسال إشعار — بنك العائلة</title>
+<meta name="robots" content="noindex">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
 <style>
-:root{
- --background:#f6f8f7;--card:#fff;--text:#192b24;--muted:#6a7871;
- --primary:#196647;--primary-foreground:#fff;--border:#dee6e1;
- --tint:#eaf4ee;--gold:#e7bf63;--danger:#b83232;--shadow:0 2px 10px #192b240a;
- font-family:Tahoma,Arial,sans-serif;color:var(--text);background:var(--background)
-}
-*{box-sizing:border-box;touch-action:manipulation}
-body{margin:0;overscroll-behavior:none}
-header{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:4}
-.header-inner{max-width:1100px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1{font-size:21px;margin:0;color:var(--primary)}
-.subtitle{font-size:12px;color:var(--muted);margin:4px 0 0}
-main{max-width:1100px;margin:auto;padding:28px 20px}
-.panel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
-.login-wrap{max-width:420px;margin:40px auto}
-h2{font-size:20px;margin:0 0 8px}
-h3{font-size:17px;margin:0 0 14px;color:var(--primary)}
-p{line-height:1.7;margin:6px 0}
-.muted{color:var(--muted);font-size:13px}
-input,select{font:inherit;width:100%;border:1px solid var(--border);border-radius:6px;padding:11px 12px;background:var(--card);color:var(--text);margin-top:10px}
-button{font:inherit;border:0;border-radius:6px;padding:10px 16px;cursor:pointer;background:var(--primary);color:var(--primary-foreground);font-weight:bold;line-height:1.4}
-button:disabled{opacity:.5;cursor:not-allowed}
-button:hover:not(:disabled){filter:brightness(.95)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.full{width:100%;margin-top:14px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.badge{font-size:12px;background:var(--tint);color:var(--primary);padding:5px 12px;border-radius:20px;font-weight:bold}
-.badge.offline{color:var(--danger);background:#fdf2f2}
-.badge.gold{background:var(--gold);color:var(--text)}
-.badge.done{background:#e6f4ea;color:#137333}
-.badge.pending{background:#fff8e1;color:#8d6e00}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
-.stat-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;box-shadow:var(--shadow)}
-.stat-card.highlight{background:var(--primary);color:#fff;border-color:var(--primary)}
-.stat-label{font-size:12px;opacity:.85}
-.stat-val{font-size:26px;font-weight:bold;margin-top:6px;color:var(--primary)}
-.stat-card.highlight .stat-val{color:var(--gold)}
-.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tab-btn{background:var(--background);color:var(--text);border:1px solid var(--border);padding:7px 14px;font-size:13px}
-.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.list{display:grid;gap:12px;margin-top:12px}
-.item-card{border:1px solid var(--border);border-radius:8px;padding:14px;background:var(--background);transition:border-color .2s}
-.idea-text{font-size:14px;line-height:1.8;white-space:pre-wrap;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:10px 12px;margin:10px 0}
-.meta-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
-.btn-group{display:flex;gap:6px;flex-wrap:wrap}
-.btn-sm{padding:5px 10px;font-size:12px;border-radius:5px}
-.btn-outline{background:var(--card);color:var(--primary);border:1px solid var(--border)}
-.btn-tint{background:var(--tint);color:var(--primary);border:1px solid #b7dec7}
-.btn-danger{background:#fdf2f2;color:var(--danger);border:1px solid #e29b9b}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.form-grid input,.form-grid select{margin-top:0}
-.notice{position:fixed;bottom:22px;left:20px;right:20px;max-width:520px;margin:auto;padding:14px 18px;border:1px solid var(--border);background:var(--card);border-radius:8px;box-shadow:var(--shadow);z-index:10;font-size:14px}
-.notice.error{color:var(--danger);border-color:#e29b9b}
-.notice.new-order{background:var(--primary);color:#fff;border-color:var(--primary)}
-[hidden]{display:none!important}
-@media(max-width:860px){
- .stats-grid{grid-template-columns:repeat(2,1fr)}
- .dashboard-grid{grid-template-columns:1fr}
-}
-@media(max-width:480px){
- .stats-grid{grid-template-columns:1fr}
- .form-grid{grid-template-columns:1fr}
-}
+:root{--g:#176b45;--g2:#0f4f33;--line:#e2eae5;--ink:#1d2822;--mut:#6f7c74;--soft:#e9f4ed;--red:#c83f45;--redbg:#fff0f0;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#eaf5ee,#f6f9f7 45%,#e6f1f6) fixed;color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.6;min-height:100vh;padding:calc(20px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto}
+h1{font-size:22px;color:var(--g);margin:0 0 16px;text-align:center}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 12px}
+label{font-size:14px;color:var(--mut)}
+input,textarea,button{font:inherit}
+input,textarea{width:100%;font-size:16px;padding:13px;border:1px solid var(--line);border-radius:11px;margin:7px 0 12px;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid #176b4533;border-color:var(--g)}
+button{cursor:pointer;border:0;border-radius:11px;padding:12px 16px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.btn{background:var(--g);color:#fff;font-weight:bold;width:100%}
+.btn:hover:not(:disabled){background:var(--g2)}
+.danger{background:var(--redbg);color:var(--red);padding:6px 12px;font-size:13px}
+.message{padding:12px;border-radius:10px;margin-top:10px;background:#eaf7ee;color:var(--g)}
+.error{background:var(--redbg);color:#b52e35}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#f8fcf9}
+.item p{margin:0 0 8px;white-space:pre-wrap;word-break:break-word}
+.item .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.muted{font-size:13px;color:var(--mut)}
+.count{direction:ltr;text-align:left;font-size:12px;color:var(--mut);margin-top:-6px}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
+<div class="wrap">
+ <h1>📢 إرسال إشعار لبنك العائلة</h1>
 
-<header>
- <div class="header-inner">
-  <div>
-   <h1>لوحة الإدارة — مسعّر الأفكار</h1>
-   <p class="subtitle">استقبال الطلبات الواردة وإدارة كوبونات الخصم لحظيًا</p>
-  </div>
-  <div class="row">
-   <span id="conn-badge" class="badge offline">جاري الاتصال…</span>
-   <button id="refresh-btn" class="btn-sm btn-outline" type="button" hidden>↻ تحديث</button>
-   <button id="logout-btn" class="btn-sm btn-danger" type="button" hidden>خروج</button>
-  </div>
- </div>
-</header>
-
-<main>
- <!-- شاشة دخول الإدارة برقم عزوز السري -->
- <div id="login-view" class="panel login-wrap">
-  <h2>دخول لوحة الإدارة</h2>
-  <p class="muted">أدخل الرقم السري الخاص بحساب <strong>عزوز</strong> لاستقبال الطلبات وإدارة الكوبونات.</p>
-  <form id="login-form">
-   <input id="admin-pin" type="password" inputmode="numeric" placeholder="الرقم السري لعزوز" autocomplete="current-password" required>
-   <button id="login-submit" class="full" type="submit" disabled>دخول لوحة الإدارة</button>
-  </form>
-  <p id="login-note" class="muted" style="margin-top:10px">جاري الاتصال بقاعدة البيانات…</p>
+ <div id="login" class="panel">
+  <h2>دخول عزوز</h2>
+  <label for="pin">الرقم السري</label>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="رقم عزوز السري">
+  <button id="loginBtn" class="btn">دخول</button>
+  <div id="loginMsg"></div>
  </div>
 
- <!-- محتوى لوحة الإدارة -->
- <div id="admin-view" hidden>
-  <div class="stats-grid">
-   <div class="stat-card highlight">
-    <div class="stat-label">رصيد عزوز الحالي</div>
-    <div id="stat-azooz" class="stat-val">0.00 ر.س</div>
-   </div>
-   <div class="stat-card">
-    <div class="stat-label">إجمالي الطلبات الواردة</div>
-    <div id="stat-orders" class="stat-val">0</div>
-   </div>
-   <div class="stat-card">
-    <div class="stat-label">طلبات بانتظار التنفيذ</div>
-    <div id="stat-pending" class="stat-val">0</div>
-   </div>
-   <div class="stat-card">
-    <div class="stat-label">الكوبونات النشطة</div>
-    <div id="stat-coupons" class="stat-val">0</div>
-   </div>
+ <div id="main" class="hidden">
+  <div class="panel">
+   <h2>إشعار جديد</h2>
+   <label for="text">اكتب أي شي، وكل من عنده التطبيق راح يشوفه</label>
+   <textarea id="text" maxlength="500" placeholder="مثال: غدًا نوزع المصروف بعد المغرب 🎉"></textarea>
+   <div class="count"><span id="cnt">0</span>/500</div>
+   <button id="sendBtn" class="btn">إرسال الإشعار</button>
+   <div id="sendMsg"></div>
   </div>
 
-  <div class="dashboard-grid">
-   <!-- قسم الطلبات الواردة -->
-   <section class="panel">
-    <div class="row" style="margin-bottom:10px">
-     <h3 style="margin:0">الطلبات الواردة (<span id="orders-count">0</span>)</h3>
-     <input id="order-search" type="search" placeholder="بحث في الطلبات…" style="width:210px;margin:0;padding:7px 10px;font-size:13px">
-    </div>
-    <div class="tabs">
-     <button type="button" class="tab-btn active" data-filter="all">الكل</button>
-     <button type="button" class="tab-btn" data-filter="pending">قيد التنفيذ</button>
-     <button type="button" class="tab-btn" data-filter="done">مكتملة</button>
-    </div>
-    <div id="orders-list" class="list"></div>
-   </section>
-
-   <!-- قسم إدارة الكوبونات -->
-   <aside class="panel">
-    <h3>كوبونات الخصم</h3>
-    <p class="muted">أي كوبون تضيفه هنا يتفعل مباشرة في صفحة مسعّر الأفكار.</p>
-    <form id="coupon-form" style="margin-top:12px">
-     <div class="form-grid">
-      <input id="cp-code" type="text" placeholder="كود الكوبون (مثال: VIP20)" required>
-      <select id="cp-type" aria-label="نوع الخصم">
-       <option value="percent">نسبة مئوية (%)</option>
-       <option value="fixed">مبلغ ثابت (ر.س)</option>
-      </select>
-      <input id="cp-value" type="number" step="0.01" min="0.01" placeholder="قيمة الخصم" required>
-      <input id="cp-max" type="number" step="1" min="1" placeholder="حد الاستخدام (اختياري)">
-     </div>
-     <button id="cp-submit" class="full" type="submit">+ إضافة كوبون جديد</button>
-    </form>
-    <div id="coupons-list" class="list" style="margin-top:16px"></div>
-   </aside>
+  <div class="panel">
+   <h2>آخر الإشعارات</h2>
+   <div id="list"></div>
   </div>
  </div>
-</main>
-
-<div id="notice" class="notice" role="status" hidden></div>
+</div>
 
 <script>
 (()=>{
-'use strict';
+"use strict";
+const $=id=>document.getElementById(id);
 const SB_URL="https://cursiwpgzaisednzpjsi.supabase.co";
 const SB_KEY="sb_publishable_hZ653h1LL_jnaHMLRw1-ng_vsSyQs57";
-const DB_KEY="family_bank_db";
-const SESSION_KEY="idea_pricer_admin_session";
+let sb=null;
+try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){}
 
-const $ = id => document.getElementById(id);
-const store = {
- get(k){try{return localStorage.getItem(k)||""}catch{return ""}},
- set(k,v){try{localStorage.setItem(k,v)}catch{}},
- del(k){try{localStorage.removeItem(k)}catch{}}
-};
-
-let sb = null, ver = 0, dbData = null, session = null;
-let filterMode = "all", searchQuery = "", busy = false, knownOrderIds = new Set(), firstLoad = true, noticeTimer;
-
-if(window.supabase){
- try{ sb = window.supabase.createClient(SB_URL, SB_KEY); }catch{ sb = null; }
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const digits=v=>String(v==null?"":v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).trim();
+const errText=e=>String(e&&(e.message||e.details||e.code)||e||"خطأ غير معروف");
+function msg(id,t,err){$(id).innerHTML='<div class="message '+(err?"error":"")+'">'+esc(t)+'</div>'}
+function dateTxt(s){try{return new Date(s).toLocaleString("ar-SA-u-ca-gregory",{dateStyle:"medium",timeStyle:"short"})}catch(e){return ""}}
+function tableHint(e){
+ const t=errText(e);
+ return /announcements|relation|does not exist|schema cache/i.test(t)
+  ?"جدول الإشعارات غير موجود. شغّل كود SQL الخاص به في Supabase أولًا. ("+t+")":t;
 }
 
-const r3 = n => Math.round(n * 1000) / 1000;
-const fail = m => { throw Error(m); };
-const sar = v => new Intl.NumberFormat('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v)||0) + ' ر.س';
-const fmtDate = ts => ts ? new Intl.DateTimeFormat('ar-SA',{dateStyle:'short',timeStyle:'short'}).format(new Date(ts)) : '—';
-
-function notify(msg, type="info"){
- const el = $('notice');
- el.textContent = msg;
- el.className = 'notice' + (type==='error' ? ' error' : type==='new' ? ' new-order' : '');
- el.hidden = false;
- clearTimeout(noticeTimer);
- noticeTimer = setTimeout(()=>{ el.hidden = true; }, 6000);
-}
-
-function playDing(){
+async function login(){
+ $("loginMsg").innerHTML="";
+ const pin=digits($("pin").value);
+ if(!pin){msg("loginMsg","اكتب الرقم السري",true);return}
+ if(!sb){msg("loginMsg","مكتبة Supabase لم تُحمَّل — تأكد من الإنترنت",true);return}
+ $("loginBtn").disabled=true;
  try{
-  const ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(880, ctx.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(1174.66, ctx.currentTime + 0.14);
-  gain.gain.setValueAtTime(0.15, ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-  osc.connect(gain); gain.connect(ctx.destination);
-  osc.start(); osc.stop(ctx.currentTime + 0.35);
- }catch{}
+  const {data,error}=await sb.from("bank").select("data").eq("id","main").maybeSingle();
+  if(error)throw error;
+  const az=data&&data.data&&data.data.users&&data.data.users.azooz;
+  const real=az&&az.pin;
+  if(real==null){msg("loginMsg","تعذر قراءة الرقم السري من قاعدة البيانات",true);return}
+  if(az.is_blocked){msg("loginMsg","هذا الحساب موقوف",true);return}
+  if(pin!==String(real)){msg("loginMsg","الرقم السري غير صحيح",true);return}
+  $("login").classList.add("hidden");$("main").classList.remove("hidden");
+  loadList();
+ }catch(e){msg("loginMsg","تعذر الاتصال: "+errText(e),true)}
+ finally{$("loginBtn").disabled=false}
 }
 
-const defaults = () => ({
- users:{
-  mama:{username:"mama",display_name:"ماما",balance:0,points:0,is_blocked:false,pin:"1111"},
-  azooz:{username:"azooz",display_name:"عزوز",balance:0,points:0,is_blocked:false,pin:"1111"},
-  sahab:{username:"sahab",display_name:"سحاب",balance:0,points:0,is_blocked:false,pin:"1111"}
- },
- mama:{pin:"1111"},sessions:{},done:[],orders:[],coupons:[],usedCoupons:[],v:2
+async function send(){
+ $("sendMsg").innerHTML="";
+ const text=$("text").value.trim();
+ if(!text){msg("sendMsg","اكتب نص الإشعار أولًا",true);return}
+ $("sendBtn").disabled=true;
+ try{
+  const {error}=await sb.from("announcements").insert({message:text});
+  if(error)throw error;
+  $("text").value="";$("cnt").textContent="0";
+  msg("sendMsg","تم إرسال الإشعار ✓");
+  loadList();
+ }catch(e){msg("sendMsg","تعذر الإرسال: "+tableHint(e),true)}
+ finally{$("sendBtn").disabled=false}
+}
+
+async function loadList(){
+ try{
+  const {data,error}=await sb.from("announcements").select("id,message,created_at").order("id",{ascending:false}).limit(30);
+  if(error)throw error;
+  $("list").innerHTML=(data&&data.length)?data.map(a=>
+   '<div class="item"><p>'+esc(a.message)+'</p><div class="row"><span class="muted">'+esc(dateTxt(a.created_at))+
+   '</span><button class="danger" data-id="'+a.id+'">حذف</button></div></div>').join(""):'<p class="muted">لا توجد إشعارات بعد</p>';
+ }catch(e){$("list").innerHTML='<div class="message error">'+esc(tableHint(e))+'</div>'}
+}
+
+$("list").addEventListener("click",async e=>{
+ const b=e.target.closest("button[data-id]");if(!b)return;
+ if(!confirm("حذف هذا الإشعار؟"))return;
+ b.disabled=true;
+ try{
+  const {error}=await sb.from("announcements").delete().eq("id",b.dataset.id);
+  if(error)throw error;
+  loadList();
+ }catch(err){alert("تعذر الحذف: "+errText(err));b.disabled=false}
 });
-
-function ensureData(d){
- const base = (d && typeof d === "object") ? d : defaults();
- base.users = (base.users && typeof base.users === "object") ? base.users : defaults().users;
- if(!base.users.azooz){
-  base.users.azooz = {username:"azooz",display_name:"عزوز",balance:0,points:0,is_blocked:false,pin:"1111"};
- }
- base.sessions = (base.sessions && typeof base.sessions === "object") ? base.sessions : {};
- base.done = Array.isArray(base.done) ? base.done : [];
- base.orders = Array.isArray(base.orders) ? base.orders : [];
- base.coupons = Array.isArray(base.coupons) ? base.coupons : [];
- base.usedCoupons = Array.isArray(base.usedCoupons) ? base.usedCoupons : [];
- return base;
-}
-
-async function load(){
- if(!sb){
-  try{ const d = JSON.parse(store.get(DB_KEY)||"null"); if(d && d.users) return ensureData(d); }catch{}
-  return defaults();
- }
- let r;
- try{ r = await sb.from("bank").select("data,version").eq("id",1).single(); }
- catch{ fail("تعذر الاتصال بالخادم، تحقق من الإنترنت"); }
- if(r.error) fail("تعذر قراءة البيانات من Supabase");
- ver = r.data.version;
- return ensureData(r.data.data);
-}
-
-async function save(d){
- const clean = ensureData(d);
- if(!sb){ store.set(DB_KEY, JSON.stringify(clean)); return true; }
- let r;
- try{ r = await sb.from("bank").update({data:clean,version:ver+1}).eq("id",1).eq("version",ver).select("version"); }
- catch{ fail("انقطع الاتصال أثناء الحفظ"); }
- if(r.error) fail("تعذر حفظ التعديلات");
- if(!r.data || !r.data.length) return false;
- ver = r.data[0].version;
- return true;
-}
-
-function tx(fn){
- const go = async ()=>{
-  for(let i=0;i<5;i++){
-   const d = await load();
-   const before = JSON.stringify(d);
-   const res = fn(d);
-   if(JSON.stringify(d)===before || await save(d)) return {res, d};
-  }
-  fail("الخادم مشغول، حاول مرة أخرى");
- };
- return (navigator.locks && navigator.locks.request) ? navigator.locks.request("family_bank_lock", go) : go();
-}
-
-function hasAzoozSession(d, s){
- if(!s || !s.token || s.username !== "azooz") return false;
- const sess = d.sessions?.[s.token];
- return !!(sess && sess.role === "admin" && sess.username === "azooz");
-}
-
-function checkIncomingOrders(orders){
- const currentIds = new Set(orders.map((o,i)=>String(o.id ?? ('idx_'+i))));
- if(firstLoad){
-  knownOrderIds = currentIds;
-  firstLoad = false;
-  return;
- }
- let newCount = 0;
- for(const id of currentIds){
-  if(!knownOrderIds.has(id)) newCount++;
- }
- knownOrderIds = currentIds;
- if(newCount > 0 && session){
-  playDing();
-  notify(newCount === 1 ? "🔔 وصلك طلب جديد الآن!" : `🔔 وصلك ${newCount} طلبات جديدة!`, "new");
- }
-}
-
-function render(){
- const loggedIn = !!session;
- $('login-view').hidden = loggedIn;
- $('admin-view').hidden = !loggedIn;
- $('logout-btn').hidden = !loggedIn;
- $('refresh-btn').hidden = !loggedIn;
- if(!loggedIn || !dbData) return;
-
- const orders = dbData.orders.map((o,idx)=>({...o, _id:String(o.id ?? ('idx_'+idx)), status: o.status === 'done' ? 'done' : 'pending'}));
- const coupons = dbData.coupons;
-
- $('stat-azooz').textContent = sar(dbData.users?.azooz?.balance ?? 0);
- $('stat-orders').textContent = String(orders.length);
- $('stat-pending').textContent = String(orders.filter(o=>o.status!=='done').length);
- $('stat-coupons').textContent = String(coupons.filter(c=>c.active!==false).length);
-
- const q = searchQuery.trim().toLowerCase();
- const filtered = [...orders].reverse().filter(o=>{
-  if(filterMode === 'pending' && o.status === 'done') return false;
-  if(filterMode === 'done' && o.status !== 'done') return false;
-  if(!q) return true;
-  const hay = `${o.idea||''} ${o.category||''} ${o.by||''} ${o.coupon||''}`.toLowerCase();
-  return hay.includes(q);
- });
-
- $('orders-count').textContent = String(filtered.length);
- if(!filtered.length){
-  $('orders-list').innerHTML = '<p class="muted">لا توجد طلبات مطابقة حاليًا.</p>';
- }else{
-  $('orders-list').replaceChildren(...filtered.map(o=>{
-   const card = document.createElement('div');
-   card.className = 'item-card';
-
-   const top = document.createElement('div');
-   top.className = 'row';
-   const tags = document.createElement('div');
-   tags.className = 'btn-group';
-
-   const catBadge = document.createElement('span');
-   catBadge.className = 'badge';
-   catBadge.textContent = o.category || 'مشروع';
-
-   const priceBadge = document.createElement('span');
-   priceBadge.className = 'badge gold';
-   priceBadge.textContent = sar(o.price);
-
-   const statusBadge = document.createElement('span');
-   statusBadge.className = 'badge ' + (o.status === 'done' ? 'done' : 'pending');
-   statusBadge.textContent = o.status === 'done' ? '✓ مكتمل' : '⏳ قيد التنفيذ';
-
-   tags.append(catBadge, priceBadge, statusBadge);
-   if(o.coupon){
-    const cpBadge = document.createElement('span');
-    cpBadge.className = 'badge';
-    cpBadge.textContent = 'كوبون: ' + o.coupon;
-    tags.append(cpBadge);
-   }
-
-   const actions = document.createElement('div');
-   actions.className = 'btn-group';
-
-   const copyBtn = document.createElement('button');
-   copyBtn.type = 'button';
-   copyBtn.className = 'btn-sm btn-outline';
-   copyBtn.textContent = 'نسخ الفكرة';
-   copyBtn.addEventListener('click', async ()=>{
-    try{ await navigator.clipboard.writeText(o.idea || ''); notify('تم نسخ نص الفكرة'); }
-    catch{ notify('تعذر النسخ التلقائي', 'error'); }
-   });
-
-   const stateBtn = document.createElement('button');
-   stateBtn.type = 'button';
-   stateBtn.className = 'btn-sm btn-tint';
-   stateBtn.disabled = busy;
-   stateBtn.textContent = o.status === 'done' ? 'إعادة لقيد التنفيذ' : 'تم التنفيذ ✓';
-   stateBtn.addEventListener('click', ()=> toggleOrderStatus(o._id));
-
-   const delBtn = document.createElement('button');
-   delBtn.type = 'button';
-   delBtn.className = 'btn-sm btn-danger';
-   delBtn.disabled = busy;
-   delBtn.textContent = 'حذف';
-   delBtn.addEventListener('click', ()=> deleteOrder(o._id));
-
-   actions.append(copyBtn, stateBtn, delBtn);
-   top.append(tags, actions);
-
-   const body = document.createElement('div');
-   body.className = 'idea-text';
-   body.textContent = o.idea || 'بدون تفاصيل';
-
-   const meta = document.createElement('div');
-   meta.className = 'meta-row';
-   const sender = dbData.users?.[o.by]?.display_name || o.by || 'مستخدم';
-   meta.textContent = `المرسل: ${sender} • التاريخ: ${fmtDate(o.at)}`;
-
-   card.append(top, body, meta);
-   return card;
-  }));
- }
-
- if(!coupons.length){
-  $('coupons-list').innerHTML = '<p class="muted">لا توجد كوبونات مضافة بعد.</p>';
- }else{
-  $('coupons-list').replaceChildren(...coupons.map(cp=>{
-   const card = document.createElement('div');
-   card.className = 'item-card';
-
-   const head = document.createElement('div');
-   head.className = 'row';
-
-   const title = document.createElement('div');
-   const codeStrong = document.createElement('strong');
-   codeStrong.textContent = cp.code + ' ';
-   const st = document.createElement('span');
-   st.className = 'badge ' + (cp.active === false ? 'offline' : 'done');
-   st.textContent = cp.active === false ? 'موقوف' : 'نشط';
-   title.append(codeStrong, st);
-
-   const btns = document.createElement('div');
-   btns.className = 'btn-group';
-
-   const tog = document.createElement('button');
-   tog.type = 'button';
-   tog.className = 'btn-sm btn-tint';
-   tog.disabled = busy;
-   tog.textContent = cp.active === false ? 'تفعيل' : 'إيقاف';
-   tog.addEventListener('click', ()=> toggleCoupon(cp.code));
-
-   const del = document.createElement('button');
-   del.type = 'button';
-   del.className = 'btn-sm btn-danger';
-   del.disabled = busy;
-   del.textContent = 'حذف';
-   del.addEventListener('click', ()=> deleteCoupon(cp.code));
-
-   btns.append(tog, del);
-   head.append(title, btns);
-
-   const meta = document.createElement('div');
-   meta.className = 'meta-row';
-   meta.style.marginTop = '8px';
-   const discLabel = cp.type === 'fixed' ? `خصم ${sar(cp.value)}` : `خصم ${cp.value}%`;
-   const limitLabel = cp.maxUses ? `مرات الاستخدام: ${cp.uses||0} / ${cp.maxUses}` : `مرات الاستخدام: ${cp.uses||0} (غير محدود)`;
-   meta.textContent = `${discLabel} • ${limitLabel}`;
-
-   card.append(head, meta);
-   return card;
-  }));
- }
-}
-
-async function sync(){
- try{
-  dbData = await load();
-  $('conn-badge').textContent = sb ? 'متصل لحظيًا' : 'وضع محلي';
-  $('conn-badge').classList.toggle('offline', !sb);
-  $('login-submit').disabled = false;
-  $('login-note').hidden = true;
-
-  if(session && !hasAzoozSession(dbData, session)){
-   session = null;
-   store.del(SESSION_KEY);
-  }
-  checkIncomingOrders(dbData.orders);
-  render();
- }catch{
-  $('conn-badge').textContent = 'تعذر الاتصال';
-  $('conn-badge').classList.add('offline');
- }
-}
-
-async function toggleOrderStatus(orderId){
- if(busy || !session) return;
- busy = true; render();
- try{
-  const r = await tx(d=>{
-   if(!hasAzoozSession(d, session)) fail("انتهت الجلسة، سجّل الدخول مجددًا");
-   const target = d.orders.find((o,i)=>String(o.id ?? ('idx_'+i)) === orderId);
-   if(!target) fail("الطلب غير موجود");
-   target.status = target.status === 'done' ? 'pending' : 'done';
-  });
-  dbData = r.d;
-  notify('تم تحديث حالة الطلب');
- }catch(e){
-  notify(e.message || 'تعذر التحديث', 'error');
- }finally{
-  busy = false; render();
- }
-}
-
-async function deleteOrder(orderId){
- if(busy || !session) return;
- busy = true; render();
- try{
-  const r = await tx(d=>{
-   if(!hasAzoozSession(d, session)) fail("انتهت الجلسة، سجّل الدخول مجددًا");
-   const before = d.orders.length;
-   d.orders = d.orders.filter((o,i)=>String(o.id ?? ('idx_'+i)) !== orderId);
-   if(d.orders.length === before) fail("الطلب غير موجود");
-  });
-  dbData = r.d;
-  knownOrderIds.delete(orderId);
-  notify('تم حذف الطلب');
- }catch(e){
-  notify(e.message || 'تعذر الحذف', 'error');
- }finally{
-  busy = false; render();
- }
-}
-
-async function toggleCoupon(code){
- if(busy || !session) return;
- busy = true; render();
- try{
-  const r = await tx(d=>{
-   if(!hasAzoozSession(d, session)) fail("انتهت الجلسة");
-   const cp = d.coupons.find(c=>String(c.code).toUpperCase() === String(code).toUpperCase());
-   if(!cp) fail("الكوبون غير موجود");
-   const nextActive = cp.active === false ? true : false;
-   cp.active = nextActive;
-   if(nextActive && (cp.code === "2027" || cp.code === "ASF")){
-    d.usedCoupons = d.usedCoupons.filter(x=>x !== cp.code);
-    cp.uses = 0;
-   }
-  });
-  dbData = r.d;
-  notify('تم تحديث حالة الكوبون');
- }catch(e){
-  notify(e.message || 'تعذر التحديث', 'error');
- }finally{
-  busy = false; render();
- }
-}
-
-async function deleteCoupon(code){
- if(busy || !session) return;
- busy = true; render();
- try{
-  const r = await tx(d=>{
-   if(!hasAzoozSession(d, session)) fail("انتهت الجلسة");
-   const target = String(code).toUpperCase();
-   d.coupons = d.coupons.filter(c=>String(c.code).toUpperCase() !== target);
-   d.usedCoupons = d.usedCoupons.filter(x=>String(x).toUpperCase() !== target);
-  });
-  dbData = r.d;
-  notify('تم حذف الكوبون');
- }catch(e){
-  notify(e.message || 'تعذر الحذف', 'error');
- }finally{
-  busy = false; render();
- }
-}
-
-$('login-form').addEventListener('submit', async e=>{
- e.preventDefault();
- const pin = $('admin-pin').value.trim();
- if(!pin) return;
- $('login-submit').disabled = true;
- try{
-  const r = await tx(d=>{
-   const azooz = d.users?.azooz;
-   if(!azooz || String(pin) !== String(azooz.pin)) fail("الرقم السري الخاص بعزوز غير صحيح");
-   if(azooz.is_blocked) fail("حساب عزوز موقوف");
-   const token = crypto.randomUUID();
-   d.sessions[token] = {role:"admin", username:"azooz"};
-   return {role:"admin", username:"azooz", token};
-  });
-  session = r.res;
-  dbData = r.d;
-  store.set(SESSION_KEY, JSON.stringify(session));
-  $('admin-pin').value = '';
-  notify('مرحبًا بك يا عزوز في لوحة الإدارة');
-  render();
- }catch(err){
-  notify(err.message || 'تعذر تسجيل الدخول', 'error');
- }finally{
-  $('login-submit').disabled = false;
- }
-});
-
-$('logout-btn').addEventListener('click', async ()=>{
- const s = session;
- session = null;
- store.del(SESSION_KEY);
- render();
- if(s?.token){
-  try{ await tx(d=>{ if(d.sessions) delete d.sessions[s.token]; }); }catch{}
- }
-});
-
-$('coupon-form').addEventListener('submit', async e=>{
- e.preventDefault();
- if(busy || !session) return;
- busy = true;
- $('cp-submit').disabled = true;
- try{
-  const code = $('cp-code').value.trim().toUpperCase();
-  const type = $('cp-type').value === 'fixed' ? 'fixed' : 'percent';
-  const value = Number($('cp-value').value);
-  const maxRaw = $('cp-max').value.trim();
-  if(!code) fail("اكتب كود الكوبون");
-  if(!Number.isFinite(value) || value <= 0) fail("أدخل قيمة خصم صحيحة");
-  if(type === 'percent' && value > 100) fail("النسبة المئوية لا تتجاوز 100%");
-  const maxUses = maxRaw ? Math.max(1, Math.floor(Number(maxRaw))) : null;
-
-  const r = await tx(d=>{
-   if(!hasAzoozSession(d, session)) fail("انتهت الجلسة");
-   d.coupons = d.coupons.filter(c=>String(c.code).toUpperCase() !== code);
-   d.usedCoupons = d.usedCoupons.filter(x=>String(x).toUpperCase() !== code);
-   d.coupons.push({code, type, value:r3(value), active:true, uses:0, maxUses});
-  });
-  dbData = r.d;
-  $('cp-code').value = '';
-  $('cp-value').value = '';
-  $('cp-max').value = '';
-  notify('تم حفظ الكوبون بنجاح');
- }catch(err){
-  notify(err.message || 'تعذر حفظ الكوبون', 'error');
- }finally{
-  busy = false;
-  $('cp-submit').disabled = false;
-  render();
- }
-});
-
-document.querySelectorAll('.tab-btn').forEach(btn=>{
- btn.addEventListener('click', ()=>{
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  filterMode = btn.dataset.filter || 'all';
-  render();
- });
-});
-
-$('order-search').addEventListener('input', e=>{
- searchQuery = e.target.value;
- render();
-});
-
-$('refresh-btn').addEventListener('click', ()=> sync());
-
-try{
- const saved = JSON.parse(store.get(SESSION_KEY) || "null");
- if(saved && saved.token && saved.role === 'admin' && saved.username === 'azooz') session = saved;
-}catch{}
-
-if(sb){
- sb.channel('bank-admin-live')
-   .on('postgres_changes', {event:'UPDATE', schema:'public', table:'bank', filter:'id=eq.1'}, ()=> sync())
-   .subscribe();
-}
-setInterval(sync, 5000);
-void sync();
+$("loginBtn").addEventListener("click",login);
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+$("sendBtn").addEventListener("click",send);
+$("text").addEventListener("input",()=>{$("cnt").textContent=$("text").value.length});
 })();
 </script>
 </body>
