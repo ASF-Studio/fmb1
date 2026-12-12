@@ -26,6 +26,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .danger{background:var(--redbg);color:var(--red);padding:6px 12px;font-size:13px}
 .message{padding:12px;border-radius:10px;margin-top:10px;background:#eaf7ee;color:var(--g)}
 .error{background:var(--redbg);color:#b52e35}
+.warn{background:#fff7e6;color:#8a5a00}
 .item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#f8fcf9}
 .item p{margin:0 0 8px;white-space:pre-wrap;word-break:break-word}
 .item .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -49,7 +50,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
  <div id="main" class="hidden">
   <div class="panel">
    <h2>إشعار جديد</h2>
-   <label for="text">اكتب أي شي، وكل من عنده التطبيق راح يشوفه</label>
+   <label for="text">اكتب أي شي، ويوصل كإشعار على جوالات من فعّل الإشعارات</label>
    <textarea id="text" maxlength="500" placeholder="مثال: غدًا نوزع المصروف بعد المغرب 🎉"></textarea>
    <div class="count"><span id="cnt">0</span>/500</div>
    <button id="sendBtn" class="btn">إرسال الإشعار</button>
@@ -69,13 +70,13 @@ button:disabled{opacity:.55;cursor:not-allowed}
 const $=id=>document.getElementById(id);
 const SB_URL="https://cursiwpgzaisednzpjsi.supabase.co";
 const SB_KEY="sb_publishable_hZ653h1LL_jnaHMLRw1-ng_vsSyQs57";
-let sb=null;
+let sb=null,PIN="";
 try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){}
 
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const digits=v=>String(v==null?"":v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).trim();
 const errText=e=>String(e&&(e.message||e.details||e.code)||e||"خطأ غير معروف");
-function msg(id,t,err){$(id).innerHTML='<div class="message '+(err?"error":"")+'">'+esc(t)+'</div>'}
+function msg(id,t,cls){$(id).innerHTML='<div class="message '+(cls||"")+'">'+esc(t)+'</div>'}
 function dateTxt(s){try{return new Date(s).toLocaleString("ar-SA-u-ca-gregory",{dateStyle:"medium",timeStyle:"short"})}catch(e){return ""}}
 function tableHint(e){
  const t=errText(e);
@@ -86,35 +87,43 @@ function tableHint(e){
 async function login(){
  $("loginMsg").innerHTML="";
  const pin=digits($("pin").value);
- if(!pin){msg("loginMsg","اكتب الرقم السري",true);return}
- if(!sb){msg("loginMsg","مكتبة Supabase لم تُحمَّل — تأكد من الإنترنت",true);return}
+ if(!pin){msg("loginMsg","اكتب الرقم السري","error");return}
+ if(!sb){msg("loginMsg","مكتبة Supabase لم تُحمَّل — تأكد من الإنترنت","error");return}
  $("loginBtn").disabled=true;
  try{
   const {data,error}=await sb.from("bank").select("data").eq("id","main").maybeSingle();
   if(error)throw error;
   const az=data&&data.data&&data.data.users&&data.data.users.azooz;
   const real=az&&az.pin;
-  if(real==null){msg("loginMsg","تعذر قراءة الرقم السري من قاعدة البيانات",true);return}
-  if(az.is_blocked){msg("loginMsg","هذا الحساب موقوف",true);return}
-  if(pin!==String(real)){msg("loginMsg","الرقم السري غير صحيح",true);return}
+  if(real==null){msg("loginMsg","تعذر قراءة الرقم السري من قاعدة البيانات","error");return}
+  if(az.is_blocked){msg("loginMsg","هذا الحساب موقوف","error");return}
+  if(pin!==String(real)){msg("loginMsg","الرقم السري غير صحيح","error");return}
+  PIN=pin;
   $("login").classList.add("hidden");$("main").classList.remove("hidden");
   loadList();
- }catch(e){msg("loginMsg","تعذر الاتصال: "+errText(e),true)}
+ }catch(e){msg("loginMsg","تعذر الاتصال: "+errText(e),"error")}
  finally{$("loginBtn").disabled=false}
 }
 
 async function send(){
  $("sendMsg").innerHTML="";
  const text=$("text").value.trim();
- if(!text){msg("sendMsg","اكتب نص الإشعار أولًا",true);return}
+ if(!text){msg("sendMsg","اكتب نص الإشعار أولًا","error");return}
  $("sendBtn").disabled=true;
  try{
-  const {error}=await sb.from("announcements").insert({message:text});
-  if(error)throw error;
+  const r=await fetch(SB_URL+"/functions/v1/send-push",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","apikey":SB_KEY},
+   body:JSON.stringify({pin:PIN,message:text})
+  });
+  const j=await r.json().catch(()=>({}));
+  if(r.status===404)throw new Error("دالة send-push غير منشورة في Supabase بعد");
+  if(!r.ok)throw new Error(j.error||("خطأ "+r.status));
   $("text").value="";$("cnt").textContent="0";
-  msg("sendMsg","تم إرسال الإشعار ✓");
+  if(j.sent>0)msg("sendMsg","تم إرسال الإشعار إلى "+j.sent+" جهاز ✓");
+  else msg("sendMsg","انحفظ الإشعار، لكن ما فيه أي جوال مفعّل للإشعارات. افتح التطبيق ← الإعدادات ← تفعيل الإشعارات.","warn");
   loadList();
- }catch(e){msg("sendMsg","تعذر الإرسال: "+tableHint(e),true)}
+ }catch(e){msg("sendMsg","تعذر الإرسال: "+tableHint(e),"error")}
  finally{$("sendBtn").disabled=false}
 }
 
