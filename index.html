@@ -133,7 +133,7 @@ html,body{overscroll-behavior-y:none}
  <div class="muted">جاري تحميل بياناتك...</div>
 </div>
 
-<div id="installOverlay" class="ov hidden" role="dialog" aria-modal="true">
+<div id="installOverlay" class="ov hidden" role="dialog" aria-modal="true" style="z-index:30000">
  <div class="card">
   <svg width="64" height="64" viewBox="0 0 1024 1024" aria-hidden="true" style="border-radius:22%;margin:0 auto 12px;display:block;box-shadow:0 6px 16px #176b4533"><use href="#logo"/></svg>
   <h3>هل تريد تثبيت التطبيق؟</h3>
@@ -402,39 +402,40 @@ html,body{overscroll-behavior-y:none}
 <div id="toast" class="hidden"></div>
 
 <script>
-/* نافذة تثبيت التطبيق: أندرويد (نافذة المتصفح الأصلية) + آيفون (قائمة المشاركة) */
+/* نافذة تثبيت التطبيق: تظهر من أول فتح الموقع (قبل تسجيل الدخول) */
 (()=>{
 "use strict";
-const KEY="family_bank_install_prompt_seen",WEEK=604800000;
 const ov=document.getElementById("installOverlay");
 const steps=document.getElementById("installSteps");
 const nowBtn=document.getElementById("installNow");
-const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const ua=navigator.userAgent;
+const isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const isAndroid=/Android/i.test(ua);
 const installed=()=>navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
-const seen=()=>{try{const t=Number(localStorage.getItem(KEY));return t&&Date.now()-t<WEEK}catch(e){return false}};
+const dismissed=()=>{try{return sessionStorage.getItem("fb_install_later")==="1"}catch(e){return false}};
 let deferred=null;
 
-function maybeShow(){
- if(installed()||seen())return;
+function show(){
+ if(installed()||dismissed())return;
  ov.classList.remove("hidden");
 }
 function hide(){ov.classList.add("hidden")}
+window.__installVisible=()=>!ov.classList.contains("hidden");
 
-/* أندرويد / كروم */
+/* أندرويد / كروم: النافذة الأصلية */
 addEventListener("beforeinstallprompt",e=>{
  e.preventDefault();
  deferred=e;
- maybeShow();
+ show();
 });
 addEventListener("appinstalled",hide);
 
 document.getElementById("installLater").onclick=()=>{
- try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}
+ try{sessionStorage.setItem("fb_install_later","1")}catch(e){}
  hide();
 };
 
 nowBtn.onclick=async()=>{
- /* أندرويد: افتح نافذة التثبيت الأصلية */
  if(deferred){
   deferred.prompt();
   try{await deferred.userChoice}catch(e){}
@@ -442,7 +443,6 @@ nowBtn.onclick=async()=>{
   hide();
   return;
  }
- /* آيفون: افتح قائمة المشاركة، والمستخدم يكمل آخر خطوتين */
  if(isIOS){
   steps.innerHTML="١) اختر <b>«إضافة إلى الشاشة الرئيسية»</b> من القائمة.<br>٢) اضغط <b>«إضافة»</b> أعلى الشاشة.";
   steps.classList.remove("hidden");
@@ -452,10 +452,16 @@ nowBtn.onclick=async()=>{
   }else{
    steps.innerHTML="اضغط زر المشاركة <b>⬆︎</b> في Safari، ثم اختر <b>«إضافة إلى الشاشة الرئيسية»</b>، ثم <b>«إضافة»</b>.";
   }
+  return;
  }
+ /* أندرويد بدون نافذة جاهزة: خطوات يدوية */
+ steps.innerHTML="اضغط قائمة المتصفح <b>⋮</b> أعلى الشاشة، ثم اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.";
+ steps.classList.remove("hidden");
 };
 
-if(isIOS)setTimeout(maybeShow,900);
+/* نعرض النافذة مباشرة بعد فتح الموقع على الجوال */
+if(isIOS)setTimeout(show,1000);
+else if(isAndroid)setTimeout(show,1500); /* لو ما جاء حدث المتصفح، تظهر بالخطوات اليدوية */
 
 if("serviceWorker" in navigator&&location.protocol==="https:")
  addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
@@ -748,6 +754,7 @@ function silentPush(){
 let pushAsked=false;
 function maybePushPrompt(){
  if(pushAsked||VAPID_PUBLIC.startsWith("PASTE"))return;
+ if(window.__installVisible&&window.__installVisible()){setTimeout(maybePushPrompt,1500);return}
  pushAsked=true;
  const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
  const standalone=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
