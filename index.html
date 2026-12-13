@@ -2,155 +2,1099 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>إرسال إشعار — بنك العائلة</title>
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>بنك العائلة</title>
+<meta name="theme-color" content="#176b45">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="180x180" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="بنك العائلة">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
 <style>
-:root{--g:#176b45;--g2:#0f4f33;--line:#e2eae5;--ink:#1d2822;--mut:#6f7c74;--soft:#e9f4ed;--red:#c83f45;--redbg:#fff0f0;color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(160deg,#eaf5ee,#f6f9f7 45%,#e6f1f6) fixed;color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.6;min-height:100vh;padding:calc(20px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom))}
-.wrap{max-width:560px;margin:0 auto}
-h1{font-size:22px;color:var(--g);margin:0 0 16px;text-align:center}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
-h2{font-size:18px;margin:0 0 12px}
+:root{--g:#176b45;--g2:#0f4f33;--card:#fff;--line:#e2eae5;--ink:#1d2822;--mut:#6f7c74;--soft:#e9f4ed;--red:#c83f45;--redbg:#fff0f0;--r:16px;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:20px auto;padding:0 14px}
+.panel{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px}
+h2{font-size:20px;margin:0 0 16px}
+h3{font-size:16px;margin:0 0 10px}
 label{font-size:14px;color:var(--mut)}
-input,textarea,button{font:inherit}
-input,textarea{width:100%;font-size:16px;padding:13px;border:1px solid var(--line);border-radius:11px;margin:7px 0 12px;background:#fff;color:var(--ink)}
-textarea{min-height:130px;resize:vertical}
-input:focus,textarea:focus,button:focus-visible{outline:3px solid #176b4533;border-color:var(--g)}
+.muted{font-size:13px;color:var(--mut)}
+input,select,button{font:inherit}
+input,select{font-size:16px;width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;margin:7px 0 12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:3px solid #176b4533;border-color:var(--g)}
 button{cursor:pointer;border:0;border-radius:11px;padding:12px 16px}
 button:disabled{opacity:.55;cursor:not-allowed}
-.btn{background:var(--g);color:#fff;font-weight:bold;width:100%}
-.btn:hover:not(:disabled){background:var(--g2)}
-.danger{background:var(--redbg);color:var(--red);padding:6px 12px;font-size:13px}
+.btn{background:var(--g);color:#fff;font-weight:bold}
+.light{background:var(--soft);color:var(--g)}
+.danger{background:var(--redbg);color:var(--red)}
+.full{width:100%}
+.grid,.admin-grid,.store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hidden{display:none!important}
+.category,.admin-box{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;min-width:0}
+.category-title{font-size:17px;font-weight:bold;margin-bottom:6px}
+.admin-grid{margin-top:14px}
+.account{padding:16px;border:1px solid var(--line);border-radius:13px;margin:10px 0;background:#f8fcf9}
+.account p{margin:4px 0}
+.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--g);margin-inline-start:8px}
+.badge.off{background:var(--redbg);color:var(--red)}
 .message{padding:12px;border-radius:10px;margin-top:10px;background:#eaf7ee;color:var(--g)}
 .error{background:var(--redbg);color:#b52e35}
-.warn{background:#fff7e6;color:#8a5a00}
-.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#f8fcf9}
-.item p{margin:0 0 8px;white-space:pre-wrap;word-break:break-word}
-.item .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.muted{font-size:13px;color:var(--mut)}
-.count{direction:ltr;text-align:left;font-size:12px;color:var(--mut);margin-top:-6px}
-.hidden{display:none!important}
+.notice{background:#f0f7f2;color:var(--g);padding:13px;border-radius:11px;margin:12px 0}
+.point-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.point-btn{background:var(--soft);color:var(--g);border:1px solid #d5e8dc;font-weight:bold}
+.point-btn.active{background:var(--g);color:#fff}
+.convert-preview{padding:17px;border:1px solid var(--line);border-radius:13px;margin:15px 0}
+.convert-preview span{display:block;color:var(--mut);margin-bottom:6px}
+.convert-preview strong{font-size:25px;color:var(--g)}
+.ov{position:fixed;inset:0;background:rgba(20,35,27,.58);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:#fff;border-radius:18px;padding:26px 22px;width:100%;max-width:360px;text-align:center}
+.card h3{font-size:19px;margin:0 0 8px}
+.card p{color:var(--mut);font-size:14px;margin:0 0 16px}
+.row{display:flex;gap:10px}.row button{flex:1}
+.loader{width:43px;height:43px;border:4px solid #e3eee7;border-top-color:var(--g);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+.ok{width:48px;height:48px;border-radius:50%;background:#e5f5e9;color:var(--g);font-size:28px;font-weight:bold;display:grid;place-items:center;margin:0 auto 14px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#202923;color:#fff;padding:12px 18px;border-radius:12px;z-index:10000;max-width:90%;font-size:14px}
+#toast.err{background:#b52e35}
+.money-input{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.live b{font-weight:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live i{width:8px;height:8px;flex:none;border-radius:50%;background:#2bb673}
+.live[data-s=work] i{background:#e0a43a}
+.live[data-s=err] i{background:var(--red)}
+.linkbtn{background:none;color:var(--mut);font-size:12px;text-decoration:underline;padding:8px;width:100%;margin-top:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+body{margin:0;background:#f1f5f2;color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.6;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#0f4f33,#176b45);color:#fff;padding:12px 5%;padding-top:calc(12px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;gap:8px}
+.logo{font-size:20px;font-weight:800;color:#fff;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo-svg{width:36px;height:36px;flex:none}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#e3f3ea;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.16);max-width:48%}
+.logout{background:rgba(255,255,255,.18);color:#fff;font-weight:bold;padding:9px 16px}
+.band{height:58px;background:linear-gradient(135deg,#0f4f33,#176b45);border-radius:0 0 28px 28px}
+.hero-holder{margin:-36px auto 4px}
+.hero{background:#fff;border-radius:20px;padding:22px 22px 18px;box-shadow:0 10px 30px rgba(15,79,51,.16);border:1px solid #e3ece6;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#1f8a5a,#0f4f33)}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hero-sub{font-size:12px;color:var(--mut)}
+.hero-name{font-size:19px;font-weight:800;color:var(--ink)}
+.hero-chip{font-size:12px;background:var(--soft);color:var(--g);padding:4px 12px;border-radius:99px;font-weight:bold;white-space:nowrap}
+.hero-label{margin-top:18px;font-size:13px;color:var(--mut)}
+.hero-balance{font-size:38px;font-weight:800;color:var(--g2);font-variant-numeric:tabular-nums;word-break:break-word;line-height:1.3}
+.hero-divider{height:1px;background:var(--line);margin:16px 0 14px}
+.hero-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-row span{display:block;font-size:12px;color:var(--mut)}
+.hero-row strong{font-size:17px;color:var(--ink)}
+.menu-title{font-size:15px;color:var(--mut);margin:14px 2px 12px;font-weight:bold}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:right;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;color:var(--ink);box-shadow:0 2px 8px rgba(15,79,51,.05);transition:transform .12s}
+.tile:active{transform:scale(.97)}
+.tile .ic{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--g)}
+.tile .ic svg,.back svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:16px}
+.tile small{color:var(--mut);font-size:12px;line-height:1.4}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;color:var(--g);font-weight:bold;padding:4px 0;margin-bottom:10px}
+.back svg{width:18px;height:18px;stroke-width:2.2}
+@media(max-width:640px){.grid,.store-grid{grid-template-columns:1fr}.hero-balance{font-size:34px}.live{max-width:40%}}
+
+/* ===== تعديلات: شريط ثابت + خلفية متحركة + شعار ===== */
+body{position:relative}
+header{position:relative;z-index:50;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:10px;box-shadow:0 2px 12px rgba(15,79,51,.3)}
+#scroller{position:relative;z-index:1;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.logo{font-size:19px}
+.logo-svg{width:34px;height:34px;border-radius:9px}
+.logout{font-size:12px;font-weight:600;padding:5px 12px;border-radius:8px}
+.login-logo{display:block;width:76px;height:76px;margin:0 auto 12px;border-radius:20px;box-shadow:0 8px 20px rgba(14,74,49,.25)}
+.login-title{text-align:center;margin-bottom:16px}
+.login-title h2{margin:0 0 2px}
+.login-title p{margin:0;color:var(--mut);font-size:13px}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 70% at 85% 0%,#e0f3e8,transparent 60%),radial-gradient(100% 60% at 0% 100%,#e4f0f4,transparent 60%),#f1f5f2}
+.fx-d{position:absolute;bottom:-70px;opacity:0;animation:floatUp linear infinite;will-change:transform}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.5}85%{opacity:.5}100%{transform:translateY(-118vh) rotate(90deg);opacity:0}}
+
+
+html,body{overscroll-behavior-y:none}
+.hitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hitem:last-child{border-bottom:0}
+.hitem small{display:block;color:var(--mut);font-size:12px}
+.hamt{font-weight:bold;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.hamt.pos{color:var(--g)}.hamt.neg{color:var(--red)}
 </style>
 </head>
 <body>
-<div class="wrap">
- <h1>📢 إرسال إشعار لبنك العائلة</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8c5c"/><stop offset="1" stop-color="#0d5335"/></linearGradient></defs><symbol id="logo" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="url(#lg)"/><g fill="#f7faf8"><polygon points="512,200 862,400 862,467 162,467 162,400"/><rect x="210" y="493" width="604" height="325" rx="6"/></g><circle cx="512" cy="322" r="26" fill="#12603c"/><g fill="#12603c"><rect x="278" y="518" width="128" height="242" rx="18"/><rect x="448" y="518" width="128" height="242" rx="18"/><rect x="618" y="518" width="128" height="242" rx="18"/></g><rect x="160" y="838" width="704" height="58" rx="4" fill="#cfe6d9"/></symbol></svg>
+<div id="fx" aria-hidden="true"></div>
 
- <div id="login" class="panel">
-  <h2>دخول عزوز</h2>
-  <label for="pin">الرقم السري</label>
-  <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="رقم عزوز السري">
-  <button id="loginBtn" class="btn">دخول</button>
-  <div id="loginMsg"></div>
- </div>
+<div id="splash" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:20000;background:linear-gradient(160deg,#eaf5ee,#f6f9f7 45%,#e6f1f6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .35s">
+ <svg width="92" height="92" viewBox="0 0 1024 1024" aria-hidden="true" style="border-radius:22%;box-shadow:0 6px 16px #176b4533"><use href="#logo"/></svg>
+ <div style="font-size:24px;font-weight:800;color:#176b45">بنك العائلة</div>
+ <div class="loader" style="margin:0"></div>
+ <div class="muted">جاري تحميل بياناتك...</div>
+</div>
 
- <div id="main" class="hidden">
-  <div class="panel">
-   <h2>إشعار جديد</h2>
-   <label for="text">اكتب أي شي، ويوصل كإشعار على جوالات من فعّل الإشعارات</label>
-   <textarea id="text" maxlength="500" placeholder="مثال: غدًا نوزع المصروف بعد المغرب 🎉"></textarea>
-   <div class="count"><span id="cnt">0</span>/500</div>
-   <button id="sendBtn" class="btn">إرسال الإشعار</button>
-   <div id="sendMsg"></div>
-  </div>
-
-  <div class="panel">
-   <h2>آخر الإشعارات</h2>
-   <div id="list"></div>
+<div id="installOverlay" class="ov hidden" role="dialog" aria-modal="true">
+ <div class="card">
+  <svg width="64" height="64" viewBox="0 0 1024 1024" aria-hidden="true" style="border-radius:22%;margin:0 auto 12px;display:block;box-shadow:0 6px 16px #176b4533"><use href="#logo"/></svg>
+  <h3>هل تريد تثبيت التطبيق؟</h3>
+  <p>ثبّت بنك العائلة على جوالك للوصول إليه من الشاشة الرئيسية.</p>
+  <div id="installSteps" class="notice hidden" style="text-align:right;line-height:1.9"></div>
+  <div class="row">
+   <button id="installNow" class="btn">تثبيت</button>
+   <button id="installLater" class="light">لاحقًا</button>
   </div>
  </div>
 </div>
 
+<div id="operationOverlay" class="ov hidden" role="alertdialog" aria-live="polite">
+ <div class="card">
+  <div id="operationLoader" class="loader"></div>
+  <div id="operationSuccess" class="ok hidden">✓</div>
+  <h3 id="operationTitle">جاري تنفيذ العملية</h3>
+  <p id="operationText">يرجى الانتظار...</p>
+  <button id="operationClose" class="btn full hidden" data-act="closeOp">حسنًا</button>
+ </div>
+</div>
+
+<div id="confirmOv" class="ov hidden" role="dialog">
+ <div class="card">
+  <h3>تأكيد</h3>
+  <p id="cfText"></p>
+  <div class="row">
+   <button id="cfYes" class="btn">تأكيد</button>
+   <button id="cfNo" class="light">إلغاء</button>
+  </div>
+ </div>
+</div>
+
+<div id="pushOv" class="ov hidden" role="dialog" aria-modal="true">
+ <div class="card">
+  <div class="ok" style="font-size:26px">🔔</div>
+  <h3>فعّل الإشعارات</h3>
+  <p>عشان يوصلك إشعار على جوالك حتى لو التطبيق مقفل.</p>
+  <button id="pushYes" class="btn full" data-act="pushPromptYes">تفعيل الإشعارات</button>
+  <button class="linkbtn" data-act="pushPromptLater">لاحقًا</button>
+  <div id="pushOvMsg"></div>
+ </div>
+</div>
+
+<div id="logoutOv" class="ov hidden" role="dialog" aria-modal="true">
+ <div class="card">
+  <h3>تسجيل الخروج</h3>
+  <p>اكتب رقمك السري لتأكيد الخروج.</p>
+  <input id="logoutPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="الرقم السري">
+  <div id="logoutMsg"></div>
+  <div class="row" style="margin-top:12px">
+   <button id="logoutConfirm" class="btn" data-act="logoutConfirm">خروج</button>
+   <button class="light" data-act="logoutCancel">إلغاء</button>
+  </div>
+ </div>
+</div>
+
+<header>
+ <div class="logo">
+  <svg class="logo-svg" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#logo"/></svg>
+  بنك العائلة
+ </div>
+ <span id="live" class="live" data-s="work"><i></i><b>جاري الاتصال...</b></span>
+</header>
+
+<div id="scroller">
+
+<div id="login" class="panel wrap" style="max-width:400px;margin-top:36px">
+ <svg class="login-logo" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#logo"/></svg>
+ <div class="login-title"><h2>تسجيل الدخول</h2><p>أهلاً بك في بنك العائلة</p></div>
+ <label for="loginType">نوع الحساب</label>
+ <select id="loginType">
+  <option value="user">فرد من العائلة</option>
+  <option value="admin">ماما</option>
+ </select>
+ <div id="userBox">
+  <label for="username">الحساب</label>
+  <select id="username">
+   <option value="azooz">عزوز</option>
+   <option value="sahab">سحاب</option>
+  </select>
+ </div>
+ <label for="pin">الرقم السري</label>
+ <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="الرقم السري">
+ <button id="loginBtn" class="btn full" data-act="login">دخول</button>
+ <div id="loginMsg"></div>
+ <button class="linkbtn" data-act="resetLocal">الدخول فيه مشكلة؟ امسح البيانات المحفوظة على هذا الجهاز</button>
+</div>
+
+<div id="app" class="hidden">
+ <div class="band"></div>
+ <div class="wrap hero-holder">
+  <div class="hero">
+   <div class="hero-top">
+    <div><div class="hero-sub" id="heroSub">أهلاً بك</div><div class="hero-name" id="name">—</div></div>
+    <span class="hero-chip" id="heroChip">حساب شخصي</span>
+   </div>
+   <div class="hero-label" id="heroBalLabel">الرصيد المتاح</div>
+   <div class="hero-balance" id="balance">0.00 ر.س</div>
+   <div class="hero-divider"></div>
+   <div class="hero-row">
+    <div><span>رصيد النقاط</span><strong id="points">0 نقطة</strong></div>
+    <div><span>قيمة النقاط</span><strong id="pointsVal">0.00 ر.س</strong></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="wrap" style="margin-top:6px">
+
+ <div id="home">
+  <div class="menu-title">الخدمات</div>
+  <div class="menu">
+   <button class="tile" data-act="tab" data-arg="transfer"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15m0 0-4-4m4 4-4 4M20 16H5m0 0 4-4m-4 4 4 4"/></svg></span><b>تحويل</b><small>فلوس أو نقاط لأخوك</small></button>
+   <button class="tile" data-act="tab" data-arg="convert"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1 1.2-1.7 3-1.7s3 .7 3 1.7-1.2 1.5-3 2.2-3 1.2-3 2.3 1.2 1.7 3 1.7 3-.7 3-1.7"/></svg></span><b>تحويل النقاط</b><small>حوّل نقاطك إلى رصيد</small></button>
+   <button class="tile" data-act="tab" data-arg="store"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><b>المتجر</b><small>اشترِ من رصيدك</small></button>
+   <button class="tile" data-act="tab" data-arg="settings"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><b>الإعدادات</b><small>الرقم السري والإشعارات</small></button>
+  </div>
+ </div>
+
+ <div id="transfer" class="panel hidden">
+  <button class="back" data-act="tab" data-arg="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> الرئيسية</button>
+  <h2>تحويل</h2>
+  <p class="muted">اختر نوع التحويل، والمستلم يتحدد تلقائيًا.</p>
+  <div class="grid" id="transferTypeBtns">
+   <button class="light" data-act="prepTransfer" data-arg="money">تحويل فلوس</button>
+   <button class="light" data-act="prepTransfer" data-arg="points">تحويل نقاط</button>
+  </div>
+  <div id="transferBox" class="hidden" style="margin-top:18px">
+   <h3 id="transferTitle"></h3>
+   <div id="receiver" class="notice"></div>
+   <div id="transferPts" class="point-buttons hidden"></div>
+   <input id="transferAmount" class="money-input" type="text" inputmode="decimal" autocomplete="off" placeholder="أدخل المبلغ">
+   <button id="sendTransferBtn" class="btn full" data-act="sendTransfer">تأكيد التحويل</button>
+   <div id="transferMsg"></div>
+  </div>
+ </div>
+
+ <div id="convert" class="panel hidden">
+  <button class="back" data-act="tab" data-arg="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> الرئيسية</button>
+  <h2>تحويل النقاط</h2>
+  <p class="muted">اختر عدد النقاط اللي تبي تحوّلها.</p>
+  <div class="point-buttons" id="pointButtons"></div>
+  <p>نقاطك الحالية: <b id="convertCurrent">0</b></p>
+  <div class="convert-preview">
+   <span>المبلغ بعد التحويل</span>
+   <strong id="convertValue">0.00 ر.س</strong>
+  </div>
+  <button id="convertBtn" class="btn full" data-act="convert">تأكيد تحويل النقاط</button>
+  <div id="convertMsg"></div>
+ </div>
+
+ <div id="store" class="panel hidden">
+  <button class="back" data-act="tab" data-arg="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> الرئيسية</button>
+  <h2>المتجر العائلي</h2>
+  <p class="muted">اكتب السعر فقط ثم اضغط شراء.</p>
+  <div id="storeItems" class="store-grid"></div>
+ </div>
+
+ <div id="settings" class="panel hidden">
+  <button class="back" data-act="tab" data-arg="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> الرئيسية</button>
+  <h2>الإعدادات</h2>
+  <h3>تغيير الرقم السري</h3>
+  <input id="oldPin" type="password" autocomplete="current-password" placeholder="الرقم الحالي">
+  <input id="newPin" type="password" autocomplete="new-password" placeholder="الرقم الجديد">
+  <button class="btn" data-act="changePin">حفظ</button>
+  <div id="pinMsg"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+  <h3>سجل العمليات</h3>
+  <p class="muted">شاهد كل تحويلاتك ومشترياتك وتحويل نقاطك.</p>
+  <button class="light full" data-act="tab" data-arg="history">عرض السجل</button>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+  <h3>تسجيل الخروج</h3>
+  <p class="muted">ستحتاج كتابة رقمك السري للتأكيد.</p>
+  <button class="danger full" data-act="logout">تسجيل الخروج</button>
+ </div>
+
+ <div id="history" class="panel hidden">
+  <button class="back" data-act="tab" data-arg="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> الإعدادات</button>
+  <h2>سجل العمليات</h2>
+  <div id="historyList"></div>
+ </div>
+
+ <div id="admin" class="hidden">
+  <section id="admin-home">
+   <div class="menu-title">إدارة ماما</div>
+   <div class="menu">
+    <button class="tile" data-act="atab" data-arg="balances"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></span><b>إدارة الأرصدة</b><small>زيادة وخصم الفلوس والنقاط</small></button>
+    <button class="tile" data-act="atab" data-arg="accountsPanel"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.2a3 3 0 0 1 0 5.6M18 14c2 .7 3 2.4 3 5"/></svg></span><b>الحسابات</b><small>تفعيل وإيقاف الحسابات</small></button>
+    <button class="tile" data-act="atab" data-arg="settingsPanel"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><b>الإعدادات</b><small>الأرقام السرية والنسخ الاحتياطي</small></button>
+   </div>
+  </section>
+
+  <section id="admin-balances" class="panel hidden">
+   <button class="back" data-act="atab" data-arg="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> الرئيسية</button>
+   <h2>إدارة الأرصدة</h2>
+   <label for="target">الحساب المستهدف</label>
+   <select id="target">
+    <option value="azooz">عزوز</option>
+    <option value="sahab">سحاب</option>
+   </select>
+   <div class="admin-grid">
+    <div class="admin-box"><h3>زيادة نقاط</h3><select id="addPoints"></select>
+     <button class="btn full" data-act="admin" data-arg="points|add|addPoints">زيادة النقاط</button></div>
+    <div class="admin-box"><h3>خصم نقاط</h3><select id="removePoints"></select>
+     <button class="danger full" data-act="admin" data-arg="points|subtract|removePoints">خصم النقاط</button></div>
+    <div class="admin-box"><h3>زيادة فلوس</h3>
+     <input id="addMoney" class="money-input" type="text" inputmode="decimal" placeholder="0.00">
+     <button class="btn full" data-act="admin" data-arg="balance|add|addMoney">زيادة الرصيد</button></div>
+    <div class="admin-box"><h3>خصم فلوس</h3>
+     <input id="removeMoney" class="money-input" type="text" inputmode="decimal" placeholder="0.00">
+     <button class="danger full" data-act="admin" data-arg="balance|subtract|removeMoney">خصم الرصيد</button></div>
+   </div>
+   <div id="adminMsg"></div>
+  </section>
+
+  <section id="admin-accountsPanel" class="panel hidden">
+   <button class="back" data-act="atab" data-arg="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> الرئيسية</button>
+   <h2>الحسابات</h2>
+   <div id="accounts"></div>
+  </section>
+
+  <section id="admin-settingsPanel" class="panel hidden">
+   <button class="back" data-act="atab" data-arg="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> الرئيسية</button>
+   <h2>الإعدادات</h2>
+   <h3>تغيير رقم ماما السري</h3>
+   <input id="adminOldPin" type="password" placeholder="الرقم الحالي">
+   <input id="adminNewPin" type="password" placeholder="الرقم الجديد">
+   <button class="btn" data-act="adminPin">حفظ الرقم</button>
+   <div id="adminPinMsg"></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+   <h3>تغيير الرقم السري لأحد أفراد العائلة</h3>
+   <p class="muted">لا تحتاج الرقم القديم. سيتم إخراج الحساب من أي جهاز مسجّل دخول.</p>
+   <label for="pinTarget">الحساب</label>
+   <select id="pinTarget">
+    <option value="azooz">عزوز</option>
+    <option value="sahab">سحاب</option>
+   </select>
+   <input id="userNewPin" type="password" autocomplete="new-password" placeholder="الرقم السري الجديد">
+   <button class="btn" data-act="setUserPin">حفظ الرقم</button>
+   <div id="userPinMsg"></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+   <h3>نسخة احتياطية</h3>
+   <p class="muted">نزّل ملفًا فيه كل الأرصدة والنقاط، واحتفظ فيه في مكان آمن.</p>
+   <button class="light full" data-act="backup">تنزيل نسخة احتياطية</button>
+   <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+   <h3>سجل العمليات</h3>
+   <p class="muted">كل عمليات العائلة: تحويل ومشتريات وزيادة وخصم.</p>
+   <button class="light full" data-act="atab" data-arg="history">عرض السجل</button>
+   <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+   <h3>تسجيل الخروج</h3>
+   <p class="muted">ستحتاج كتابة رقمك السري للتأكيد.</p>
+   <button class="danger full" data-act="logout">تسجيل الخروج</button>
+  </section>
+  <section id="admin-history" class="panel hidden">
+   <button class="back" data-act="atab" data-arg="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> الإعدادات</button>
+   <h2>سجل العمليات</h2>
+   <div id="adminHistoryList"></div>
+  </section>
+ </div>
+
+ </div>
+</div>
+
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script>
+/* نافذة تثبيت التطبيق: أندرويد (نافذة المتصفح الأصلية) + آيفون (قائمة المشاركة) */
+(()=>{
+"use strict";
+const KEY="family_bank_install_prompt_seen",WEEK=604800000;
+const ov=document.getElementById("installOverlay");
+const steps=document.getElementById("installSteps");
+const nowBtn=document.getElementById("installNow");
+const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const installed=()=>navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+const seen=()=>{try{const t=Number(localStorage.getItem(KEY));return t&&Date.now()-t<WEEK}catch(e){return false}};
+let deferred=null;
+
+function maybeShow(){
+ if(installed()||seen())return;
+ ov.classList.remove("hidden");
+}
+function hide(){ov.classList.add("hidden")}
+
+/* أندرويد / كروم */
+addEventListener("beforeinstallprompt",e=>{
+ e.preventDefault();
+ deferred=e;
+ maybeShow();
+});
+addEventListener("appinstalled",hide);
+
+document.getElementById("installLater").onclick=()=>{
+ try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}
+ hide();
+};
+
+nowBtn.onclick=async()=>{
+ /* أندرويد: افتح نافذة التثبيت الأصلية */
+ if(deferred){
+  deferred.prompt();
+  try{await deferred.userChoice}catch(e){}
+  deferred=null;
+  hide();
+  return;
+ }
+ /* آيفون: افتح قائمة المشاركة، والمستخدم يكمل آخر خطوتين */
+ if(isIOS){
+  steps.innerHTML="١) اختر <b>«إضافة إلى الشاشة الرئيسية»</b> من القائمة.<br>٢) اضغط <b>«إضافة»</b> أعلى الشاشة.";
+  steps.classList.remove("hidden");
+  nowBtn.textContent="افتح قائمة المشاركة";
+  if(navigator.share){
+   try{await navigator.share({title:"بنك العائلة",url:location.href})}catch(e){}
+  }else{
+   steps.innerHTML="اضغط زر المشاركة <b>⬆︎</b> في Safari، ثم اختر <b>«إضافة إلى الشاشة الرئيسية»</b>، ثم <b>«إضافة»</b>.";
+  }
+ }
+};
+
+if(isIOS)setTimeout(maybeShow,900);
+
+if("serviceWorker" in navigator&&location.protocol==="https:")
+ addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
+})();
+</script>
+
 <script>
 (()=>{
 "use strict";
+
+const cats=["🛒 بقالة","🍔 وجبات وأكل","🥤 مشروبات","🍫 حلويات وسناكات","🧸 ألعاب","🎮 ترفيه","🎁 هدايا","📚 كتب وقرطاسية","🎒 أدوات مدرسية","👕 ملابس وإكسسوارات","⚽ رياضة","🧴 عناية ونظافة","🏠 أغراض منزلية","🎨 هوايات وفنون","📱 إلكترونيات","🌟 أشياء متنوعة"];
+const allowed=[25,50,75,100,150,200,250,500,1000];
+const HALALAS_PER_POINT=0.5; /* 1000 نقطة = 5 ر.س (500 هللة) — كل نقطة نصف هللة */
+const pointsValue=n=>Math.round(n*HALALAS_PER_POINT); /* بالهللات، مقرّب لأقرب هللة */
 const $=id=>document.getElementById(id);
+/* منع التكبير */
+["gesturestart","gesturechange","gestureend"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+
 const SB_URL="https://cursiwpgzaisednzpjsi.supabase.co";
 const SB_KEY="sb_publishable_hZ653h1LL_jnaHMLRw1-ng_vsSyQs57";
-let sb=null,PIN="";
-try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){}
+let sb=null,lastErr="";
+try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){sb=null;lastErr=String(e&&e.message||e)}
+
+const store={
+ get(k){try{return localStorage.getItem(k)||""}catch(e){return ""}},
+ set(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+ del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+
+let token=store.get("family_token");
+let transferType="",selectedPoints=25,selectedTransferPts=25,currentTab="home",currentAdminTab="home";
+let toastTimer=null,closeTimer=null,selfOp=false,busy=false,remoteOk=false;
 
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const digits=v=>String(v==null?"":v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).trim();
-const errText=e=>String(e&&(e.message||e.details||e.code)||e||"خطأ غير معروف");
-function msg(id,t,cls){$(id).innerHTML='<div class="message '+(cls||"")+'">'+esc(t)+'</div>'}
-function dateTxt(s){try{return new Date(s).toLocaleString("ar-SA-u-ca-gregory",{dateStyle:"medium",timeStyle:"short"})}catch(e){return ""}}
-function tableHint(e){
- const t=errText(e);
- return /announcements|relation|does not exist|schema cache/i.test(t)
-  ?"جدول الإشعارات غير موجود. شغّل كود SQL الخاص به في Supabase أولًا. ("+t+")":t;
+const money=h=>(Number(h||0)/100).toFixed(2)+" ر.س";
+function normalizeDigits(v){
+ return String(v==null?"":v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/٫/g,".").trim();
+}
+function toHalalas(raw){
+ raw=normalizeDigits(raw).replace(",",".");
+ if(!/^\d+(\.\d{1,2})?$/.test(raw))return null;
+ const p=raw.split(".");
+ const t=Number(p[0])*100+Number(((p[1]||"")+"00").slice(0,2));
+ return Number.isSafeInteger(t)&&t>0&&t<=10000000?t:null;
+}
+function msg(id,text,error){const e=$(id);if(e)e.innerHTML='<div class="message '+(error?"error":"")+'">'+esc(text)+'</div>'}
+function clearMsg(id){const e=$(id);if(e)e.innerHTML=""}
+function toast(text,err){
+ const t=$("toast");t.textContent=text;t.className=err?"err":"";
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add("hidden"),2600);
+}
+function setLive(s,t){const e=$("live");e.dataset.s=s;e.querySelector("b").textContent=t;e.title=t}
+function ask(text){
+ return new Promise(res=>{
+  $("cfText").textContent=text;$("confirmOv").classList.remove("hidden");
+  const done=v=>{$("confirmOv").classList.add("hidden");$("cfYes").onclick=$("cfNo").onclick=null;res(v)};
+  $("cfYes").onclick=()=>done(true);$("cfNo").onclick=()=>done(false);
+ });
 }
 
-async function login(){
- $("loginMsg").innerHTML="";
- const pin=digits($("pin").value);
- if(!pin){msg("loginMsg","اكتب الرقم السري","error");return}
- if(!sb){msg("loginMsg","مكتبة Supabase لم تُحمَّل — تأكد من الإنترنت","error");return}
- $("loginBtn").disabled=true;
+/* نافذة العملية */
+function opStart(title,text){
+ clearTimeout(closeTimer);
+ $("operationTitle").textContent=title;$("operationText").textContent=text||"يرجى الانتظار...";
+ $("operationLoader").classList.remove("hidden");$("operationSuccess").classList.add("hidden");
+ $("operationClose").classList.add("hidden");$("operationOverlay").classList.remove("hidden");
+}
+function opDone(title,text){
+ $("operationTitle").textContent=title;$("operationText").textContent=text||"";
+ $("operationLoader").classList.add("hidden");$("operationSuccess").classList.remove("hidden");
+ $("operationClose").classList.remove("hidden");
+ clearTimeout(closeTimer);closeTimer=setTimeout(opClose,2200);
+}
+function opFail(text){opClose();toast(text,true)}
+function opClose(){clearTimeout(closeTimer);$("operationOverlay").classList.add("hidden")}
+
+/* قاعدة البيانات: نسخة محلية + مزامنة مع Supabase (جدول bank، الصف main) */
+const DB_KEY="family_bank_db";
+const bc=("BroadcastChannel" in window)?new BroadcastChannel("family_bank_sync"):null;
+let DB=null;
+
+function freshDB(){
+ return {users:{
+  azooz:{username:"azooz",display_name:"عزوز",balance:0,points:0,is_blocked:false,pin:"1111"},
+  sahab:{username:"sahab",display_name:"سحاب",balance:0,points:0,is_blocked:false,pin:"1111"}
+ },mama:{pin:"1111"},sessions:{},v:3};
+}
+function dbInit(){
+ try{const r=store.get(DB_KEY);if(r)DB=JSON.parse(r)}catch(e){DB=null}
+ if(!DB||!DB.users){DB=freshDB();dbSave(true)}
+ else if(DB.v!==3){
+  Object.values(DB.users).forEach(u=>{u.balance=Math.round(Number(u.balance||0)*(DB.v===2?100:1));u.pin=u.pin||"1111"});
+  DB.mama=DB.mama||{pin:"1111"};DB.sessions=DB.sessions||{};DB.v=3;dbSave(true);
+ }
+}
+function dbSave(skipBc){
+ store.set(DB_KEY,JSON.stringify(DB));
+ if(!skipBc)try{bc&&bc.postMessage(Date.now())}catch(e){}
+}
+function errText(e){return String(e&&(e.message||e.details||e.code)||e||"خطأ غير معروف")}
+
+/* يرجع true إذا نجح الاتصال بالسيرفر */
+async function pull(){
+ if(!sb){remoteOk=false;return false}
  try{
   const {data,error}=await sb.from("bank").select("data").eq("id","main").maybeSingle();
   if(error)throw error;
-  const az=data&&data.data&&data.data.users&&data.data.users.azooz;
-  const real=az&&az.pin;
-  if(real==null){msg("loginMsg","تعذر قراءة الرقم السري من قاعدة البيانات","error");return}
-  if(az.is_blocked){msg("loginMsg","هذا الحساب موقوف","error");return}
-  if(pin!==String(real)){msg("loginMsg","الرقم السري غير صحيح","error");return}
-  PIN=pin;
-  $("login").classList.add("hidden");$("main").classList.remove("hidden");
-  loadList();
- }catch(e){msg("loginMsg","تعذر الاتصال: "+errText(e),"error")}
- finally{$("loginBtn").disabled=false}
+  if(data&&data.data&&data.data.users){
+   DB=data.data;DB.sessions=DB.sessions||{};DB.mama=DB.mama||{pin:"1111"};
+   store.set(DB_KEY,JSON.stringify(DB));
+  }else if(!await push())throw new Error(lastErr||"تعذر إنشاء الصف الأول");
+  remoteOk=true;lastErr="";setLive("ok","متصل لحظيًا");return true;
+ }catch(e){
+  remoteOk=false;lastErr=errText(e);console.error("Supabase pull:",e);
+  setLive("err","تعذر الاتصال: "+lastErr);return false;
+ }
+}
+async function push(){
+ if(!sb)return false;
+ try{
+  selfOp=true;
+  const {error}=await sb.from("bank").upsert({id:"main",data:DB,updated_at:new Date().toISOString()});
+  if(error)throw error;
+  remoteOk=true;lastErr="";setLive("ok","متصل لحظيًا");return true;
+ }catch(e){
+  remoteOk=false;lastErr=errText(e);console.error("Supabase push:",e);
+  setLive("err","تعذرت المزامنة: "+lastErr);return false;
+ }finally{setTimeout(()=>{selfOp=false},900)}
+}
+/* تنفيذ تعديل: اسحب آخر نسخة، عدّل، احفظ، وادفع */
+async function mutate(fn){
+ await pull();
+ const r=fn();
+ if(r&&r.error)return r;
+ dbSave();await push();render();
+ return r||{ok:true};
 }
 
-async function send(){
- $("sendMsg").innerHTML="";
- const text=$("text").value.trim();
- if(!text){msg("sendMsg","اكتب نص الإشعار أولًا","error");return}
- $("sendBtn").disabled=true;
+/* سجل العمليات */
+function logAdd(e){e.t=Date.now();DB.log=DB.log||[];DB.log.unshift(e);if(DB.log.length>400)DB.log.length=400}
+function fmtT(t){try{return new Date(t).toLocaleString("ar-SA-u-ca-gregory-nu-latn",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}catch(e){return ""}}
+function nm(k){return k==="mama"?"ماما":((DB.users[k]||{}).display_name||k)}
+function histItem(e,me){
+ let text,amt,pos=null;
+ const who=me?"":nm(e.u)+": ";
+ if(e.k==="transfer"){
+  const v=e.type==="points"?e.amount+" نقطة":money(e.amount);
+  if(me&&e.from===me){text="حوّلت إلى "+nm(e.to);amt="-"+v;pos=false}
+  else if(me&&e.to===me){text="استلمت من "+nm(e.from);amt="+"+v;pos=true}
+  else{text=nm(e.from)+" حوّل إلى "+nm(e.to);amt=v}
+ }else if(e.k==="convert"){text=who+"تحويل "+e.pts+" نقطة إلى رصيد";amt="+"+money(e.amount);pos=true}
+ else if(e.k==="buy"){text=who+"شراء من «"+e.cat+"»";amt="-"+money(e.amount);pos=false}
+ else if(e.k==="admin"){
+  const add=e.op==="add",val=e.field==="points"?e.amount+" نقطة":money(e.amount);
+  text=who+(add?"زيادة من ماما":"خصم من ماما");amt=(add?"+":"-")+val;pos=add;
+ }else return "";
+ return '<div class="hitem"><div><b>'+esc(text)+'</b><small>'+esc(fmtT(e.t))+'</small></div><span class="hamt '+(pos===true?"pos":pos===false?"neg":"")+'">'+esc(amt)+'</span></div>';
+}
+function renderHistory(){
+ const s=session();if(!s)return;
+ const all=DB.log||[],empty='<div class="muted">لا توجد عمليات مسجلة بعد</div>';
+ if(s.role==="admin"){const el=$("adminHistoryList");if(el)el.innerHTML=all.length?all.map(e=>histItem(e,null)).join(""):empty;return}
+ const me=s.username,mine=all.filter(e=>e.u===me||e.from===me||e.to===me);
+ $("historyList").innerHTML=mine.length?mine.map(e=>histItem(e,me)).join(""):empty;
+}
+
+/* الجلسات */
+function session(){return token&&DB.sessions&&DB.sessions[token]||null}
+function curUser(){const s=session();return s&&s.role==="user"?DB.users[s.username]:null}
+function newToken(){
+ const a=new Uint8Array(16);
+ try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<16;i++)a[i]=Math.random()*256}
+ return Array.from(a,b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+/* العرض */
+function showLogin(){
+ $("login").classList.remove("hidden");$("app").classList.add("hidden");
+ $("pin").value="";
+ transferType="";$("transferBox").classList.add("hidden");clearMsg("transferMsg");
+ document.querySelectorAll("#transferTypeBtns button").forEach(b=>{b.classList.remove("btn");b.classList.add("light")});
+}
+function enter(){
+ const s=session();
+ if(!s){showLogin();return}
+ if(s.role==="user"){
+  const u=DB.users[s.username];
+  if(!u||u.is_blocked){token="";store.del("family_token");showLogin();return}
+ }
+ $("login").classList.add("hidden");$("app").classList.remove("hidden");
+ const adm=s.role==="admin";
+ $("admin").classList.toggle("hidden",!adm);
+ ["home","transfer","convert","store","settings","history"].forEach(x=>$(x).classList.add("hidden"));
+ if(adm)showAdminTab(currentAdminTab);else showTab(currentTab);
+ render();
+ maybePushPrompt();
+}
+function showTab(name){
+ currentTab=name;
+ ["home","transfer","convert","store","settings","history"].forEach(x=>$(x).classList.toggle("hidden",x!==name));
+}
+function showAdminTab(name){
+ currentAdminTab=name;
+ ["home","balances","accountsPanel","settingsPanel","history"].forEach(x=>$("admin-"+x).classList.toggle("hidden",x!==name));
+}
+function heroSet(sub,name,label,bal,pts,chip){
+ $("heroSub").textContent=sub;$("name").textContent=name;$("heroBalLabel").textContent=label;
+ $("balance").textContent=money(bal);$("points").textContent=pts+" نقطة";
+ $("pointsVal").textContent=money(pointsValue(pts));$("heroChip").textContent=chip;
+}
+const PAIR={azooz:"sahab",sahab:"azooz"}; /* عزوز ⇄ سحاب */
+function otherUser(name){
+ const k=PAIR[name];
+ if(k&&DB.users[k])return DB.users[k];
+ const keys=Object.keys(DB.users);
+ return DB.users[keys.find(x=>x!==name)]||DB.users[name];
+}
+function render(){
+ const s=session();if(!s)return;
+ if(s.role==="admin"){
+  const us=Object.values(DB.users);
+  heroSet("مرحبًا","ماما","إجمالي أرصدة العائلة",
+   us.reduce((a,u)=>a+Number(u.balance||0),0),us.reduce((a,u)=>a+Number(u.points||0),0),"مسؤولة");
+  renderAccounts();renderHistory();return;
+ }
+ const u=DB.users[s.username];if(!u)return;
+ heroSet("أهلاً بك",u.display_name,"الرصيد المتاح",u.balance,u.points,"حساب شخصي");
+ $("convertCurrent").textContent=u.points;
+ $("convertValue").textContent=money(pointsValue(selectedPoints));
+ document.querySelectorAll("#pointButtons .point-btn").forEach(b=>b.classList.toggle("active",Number(b.dataset.arg)===selectedPoints));
+ if(transferType)$("receiver").textContent="المستلم: "+otherUser(u.username).display_name;
+ renderHistory();
+}
+function renderAccounts(){
+ const list=Object.values(DB.users);
+ const mamaCard='<div class="account"><p><b>ماما</b><span class="badge">مسؤولة</span></p>'+
+  '<p class="muted">حساب الإدارة — تتحكم في كل الحسابات</p></div>';
+ $("accounts").innerHTML=mamaCard+list.map(u=>
+  '<div class="account"><p><b>'+esc(u.display_name)+'</b>'+
+  '<span class="badge '+(u.is_blocked?"off":"")+'">'+(u.is_blocked?"موقوف":"نشط")+'</span></p>'+
+  '<p>الرصيد: <b>'+money(u.balance)+'</b></p><p>النقاط: <b>'+u.points+'</b></p>'+
+  '<button class="'+(u.is_blocked?"btn":"danger")+'" data-act="block" data-arg="'+esc(u.username)+'">'+(u.is_blocked?"تفعيل الحساب":"إيقاف الحساب")+'</button></div>'
+ ).join("");
+}
+function buildStatic(){
+ $("storeItems").innerHTML=cats.map((c,i)=>
+  '<div class="category"><div class="category-title">'+esc(c)+'</div>'+
+  '<input id="price'+i+'" class="money-input" type="text" inputmode="decimal" placeholder="السعر">'+
+  '<button class="btn full" data-act="buy" data-arg="'+i+'">شراء</button></div>'
+ ).join("");
+ const opts=allowed.map(n=>'<option value="'+n+'">'+n+' نقطة</option>').join("");
+ $("addPoints").innerHTML=opts;$("removePoints").innerHTML=opts;
+ $("pointButtons").innerHTML=allowed.map(n=>'<button class="point-btn'+(n===25?" active":"")+'" data-act="pts" data-arg="'+n+'">'+n+'</button>').join("");
+ $("transferPts").innerHTML=allowed.map(n=>'<button class="point-btn'+(n===25?" active":"")+'" data-act="tpts" data-arg="'+n+'">'+n+'</button>').join("");
+}
+
+/* الإشعارات الحقيقية (Web Push) */
+const VAPID_PUBLIC="BA30X1XX0yQP3G1RrHBatRKM9daFZE4BlUOtfpuNBmnMaPB7lc6s0ygeteiZSFsCCOoOegZUiD4w-ZmoAsHObPo";
+function b64ToU8(s){
+ const p="=".repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));
+ return Uint8Array.from(b,c=>c.charCodeAt(0));
+}
+async function subscribePush(interactive,out){
+ const say=(t,e)=>{if(interactive&&out)msg(out,t,e)};
  try{
-  const r=await fetch(SB_URL+"/functions/v1/send-push",{
-   method:"POST",
-   headers:{"Content-Type":"application/json","apikey":SB_KEY},
-   body:JSON.stringify({pin:PIN,message:text})
+  if(VAPID_PUBLIC.startsWith("PASTE")){say("لم يُضبط مفتاح الإشعارات داخل الملف بعد",true);return false}
+  const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const standalone=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+  if(isIOS&&!standalone){say("على الآيفون: أضف التطبيق إلى الشاشة الرئيسية وافتحه من الأيقونة، ثم فعّل الإشعارات",true);return false}
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){say("هذا المتصفح لا يدعم الإشعارات",true);return false}
+  if(!sb){say("لا يوجد اتصال بقاعدة البيانات",true);return false}
+  let perm=Notification.permission;
+  if(perm==="default"){if(!interactive)return false;perm=await Notification.requestPermission()}
+  if(perm!=="granted"){say("الإذن مرفوض. فعّله من إعدادات الجوال ← الإشعارات ← بنك العائلة",true);return false}
+  const reg=await navigator.serviceWorker.ready;
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToU8(VAPID_PUBLIC)});
+  const j=sub.toJSON();
+  const {error}=await sb.from("push_subscriptions").insert({endpoint:j.endpoint,subscription:j});
+  if(error&&error.code!=="23505")throw error;
+  say("تم تفعيل الإشعارات على هذا الجهاز ✓");
+  return true;
+ }catch(e){console.error("push:",e);say("تعذر التفعيل: "+errText(e),true);return false}
+}
+function silentPush(){
+ if("Notification" in window&&Notification.permission==="granted")subscribePush(false);
+}
+
+/* نافذة تفعيل الإشعارات بعد الدخول */
+let pushAsked=false;
+function maybePushPrompt(){
+ if(pushAsked||VAPID_PUBLIC.startsWith("PASTE"))return;
+ pushAsked=true;
+ const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+ const standalone=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+ if(isIOS&&!standalone)return; /* نافذة التثبيت تتكفل بهذي الحالة */
+ if(!("Notification" in window)||!("PushManager" in window))return;
+ if(Notification.permission==="granted"){silentPush();return}
+ if(Notification.permission==="denied")return;
+ const t=Number(store.get("push_prompt_later")||0);
+ if(t&&Date.now()-t<86400000)return;
+ clearMsg("pushOvMsg");$("pushOv").classList.remove("hidden");
+}
+
+/* نغمة التنبيه عند وصول إشعار والتطبيق مفتوح */
+let AC=null;
+function unlockAudio(){
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}
+}
+["click","touchstart"].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
+function chime(){
+ try{
+  unlockAudio();if(!AC)return;
+  const t0=AC.currentTime;
+  [[880,0],[1175,.18],[1568,.36]].forEach(([f,d])=>{
+   const o=AC.createOscillator(),g=AC.createGain();
+   o.type="sine";o.frequency.value=f;
+   g.gain.setValueAtTime(0,t0+d);
+   g.gain.linearRampToValueAtTime(.3,t0+d+.02);
+   g.gain.exponentialRampToValueAtTime(.001,t0+d+.5);
+   o.connect(g);g.connect(AC.destination);
+   o.start(t0+d);o.stop(t0+d+.55);
   });
-  const j=await r.json().catch(()=>({}));
-  if(r.status===404)throw new Error("دالة send-push غير منشورة في Supabase بعد");
-  if(!r.ok)throw new Error(j.error||("خطأ "+r.status));
-  $("text").value="";$("cnt").textContent="0";
-  if(j.sent>0)msg("sendMsg","تم إرسال الإشعار إلى "+j.sent+" جهاز ✓");
-  else msg("sendMsg","انحفظ الإشعار، لكن ما فيه أي جوال مفعّل للإشعارات. افتح التطبيق ← الإعدادات ← تفعيل الإشعارات.","warn");
-  loadList();
- }catch(e){msg("sendMsg","تعذر الإرسال: "+tableHint(e),"error")}
- finally{$("sendBtn").disabled=false}
+ }catch(e){}
 }
+if("serviceWorker" in navigator)
+ navigator.serviceWorker.addEventListener("message",e=>{
+  if(e.data&&e.data.type==="push"){chime();toast("📢 "+(e.data.body||"إشعار جديد"))}
+ });
 
-async function loadList(){
- try{
-  const {data,error}=await sb.from("announcements").select("id,message,created_at").order("id",{ascending:false}).limit(30);
-  if(error)throw error;
-  $("list").innerHTML=(data&&data.length)?data.map(a=>
-   '<div class="item"><p>'+esc(a.message)+'</p><div class="row"><span class="muted">'+esc(dateTxt(a.created_at))+
-   '</span><button class="danger" data-id="'+a.id+'">حذف</button></div></div>').join(""):'<p class="muted">لا توجد إشعارات بعد</p>';
- }catch(e){$("list").innerHTML='<div class="message error">'+esc(tableHint(e))+'</div>'}
-}
+/* الإجراءات */
+const actions={
+ async login(){
+  if(busy)return;
+  const type=$("loginType").value,pin=normalizeDigits($("pin").value);
+  clearMsg("loginMsg");
+  if(!pin){msg("loginMsg","اكتب الرقم السري",true);return}
+  busy=true;$("loginBtn").disabled=true;
+  try{
+   const ok=await pull();
+   /* لو السيرفر غير متاح لا نقول "الرقم غلط" — نوضح السبب الحقيقي */
+   if(!ok){
+    msg("loginMsg","تعذر الاتصال بقاعدة البيانات، لذلك لا يمكن التحقق من الرقم السري. السبب: "+(lastErr||"المكتبة لم تُحمَّل — تأكد من الإنترنت"),true);
+    return;
+   }
+   let sess;
+   if(type==="admin"){
+    if(pin!==String(DB.mama.pin)){msg("loginMsg","الرقم السري غير صحيح",true);return}
+    sess={role:"admin",at:Date.now()};
+   }else{
+    const u=DB.users[$("username").value];
+    if(!u){msg("loginMsg","الحساب غير موجود",true);return}
+    if(u.is_blocked){msg("loginMsg","هذا الحساب موقوف",true);return}
+    if(pin!==String(u.pin)){msg("loginMsg","الرقم السري غير صحيح",true);return}
+    sess={role:"user",username:u.username,at:Date.now()};
+   }
+   const t=newToken();
+   await mutate(()=>{DB.sessions[t]=sess});
+   token=t;store.set("family_token",t);
+   currentTab="home";currentAdminTab="home";enter();
+  }finally{busy=false;$("loginBtn").disabled=false}
+ },
+ /* الخروج يتطلب كتابة الرقم السري */
+ logout(){
+  clearMsg("logoutMsg");$("logoutPin").value="";
+  $("logoutOv").classList.remove("hidden");
+  setTimeout(()=>$("logoutPin").focus(),50);
+ },
+ logoutCancel(){$("logoutOv").classList.add("hidden")},
+ async logoutConfirm(){
+  if(busy)return;
+  const s=session();if(!s)return;
+  const pin=normalizeDigits($("logoutPin").value);
+  if(!pin){msg("logoutMsg","اكتب الرقم السري",true);return}
+  busy=true;$("logoutConfirm").disabled=true;
+  try{
+   await pull();
+   const real=s.role==="admin"?DB.mama.pin:(DB.users[s.username]||{}).pin;
+   if(pin!==String(real)){msg("logoutMsg","الرقم السري غير صحيح",true);return}
+   $("logoutOv").classList.add("hidden");
+   const t=token;token="";store.del("family_token");showLogin();
+   try{await mutate(()=>{delete DB.sessions[t]})}catch(e){}
+  }finally{busy=false;$("logoutConfirm").disabled=false}
+ },
+ resetLocal(){
+  store.del(DB_KEY);store.del("family_token");
+  location.reload();
+ },
+ tab(a){showTab(a);window.scrollTo(0,0);if(a==="settings")clearMsg("pinMsg")},
+ atab(a){showAdminTab(a);window.scrollTo(0,0)},
+ pts(a){selectedPoints=Number(a);render()},
+ tpts(a,b){
+  selectedTransferPts=Number(a);
+  document.querySelectorAll("#transferPts .point-btn").forEach(x=>x.classList.toggle("active",x===b));
+ },
+ prepTransfer(type){
+  transferType=type;clearMsg("transferMsg");
+  document.querySelectorAll("#transferTypeBtns button").forEach(b=>{
+   const on=b.dataset.arg===type;
+   b.classList.toggle("btn",on);b.classList.toggle("light",!on);
+  });
+  const u=curUser();if(!u)return;
+  $("transferBox").classList.remove("hidden");
+  $("transferTitle").textContent=type==="money"?"تحويل فلوس":"تحويل نقاط";
+  $("receiver").textContent="المستلم: "+otherUser(u.username).display_name;
+  $("transferPts").classList.toggle("hidden",type!=="points");
+  $("transferAmount").classList.toggle("hidden",type!=="money");
+  $("transferAmount").value="";
+ },
+ async sendTransfer(){
+  const u=curUser();if(!u||busy||!transferType)return;
+  const to=otherUser(u.username);
+  let amount;
+  if(transferType==="money"){
+   amount=toHalalas($("transferAmount").value);
+   if(!amount){msg("transferMsg","اكتب مبلغًا صحيحًا",true);return}
+  }else amount=selectedTransferPts;
+  const label=transferType==="money"?money(amount):amount+" نقطة";
+  if(!await ask("تحويل "+label+" إلى "+to.display_name+"؟"))return;
+  busy=true;opStart("جاري التحويل");
+  try{
+   const r=await mutate(()=>{
+    const a=DB.users[u.username],b=DB.users[to.username];
+    if(a.is_blocked)return {error:"حسابك موقوف"};
+    const f=transferType==="money"?"balance":"points";
+    if(a[f]<amount)return {error:"الرصيد غير كافٍ"};
+    a[f]-=amount;b[f]+=amount;logAdd({k:"transfer",from:a.username,to:b.username,type:transferType,amount});
+   });
+   if(r.error){opFail(r.error);msg("transferMsg",r.error,true);return}
+   opDone("تم التحويل","تم تحويل "+label+" إلى "+to.display_name);
+   $("transferAmount").value="";clearMsg("transferMsg");
+  }catch(e){opFail("حدث خطأ، حاول مرة أخرى")}
+  finally{busy=false}
+ },
+ async convert(){
+  const u=curUser();if(!u||busy)return;
+  const n=selectedPoints,add=pointsValue(n);
+  if(!await ask("تحويل "+n+" نقطة إلى "+money(add)+"؟"))return;
+  busy=true;opStart("جاري تحويل النقاط");
+  try{
+   const r=await mutate(()=>{
+    const a=DB.users[u.username];
+    if(a.points<n)return {error:"نقاطك غير كافية"};
+    a.points-=n;a.balance+=add;logAdd({k:"convert",u:a.username,pts:n,amount:add});
+   });
+   if(r.error){opFail(r.error);msg("convertMsg",r.error,true);return}
+   clearMsg("convertMsg");
+   opDone("تم التحويل","أُضيف "+money(add)+" إلى رصيدك");
+  }catch(e){opFail("حدث خطأ، حاول مرة أخرى")}
+  finally{busy=false}
+ },
+ async buy(i){
+  const u=curUser();if(!u||busy)return;
+  const price=toHalalas($("price"+i).value);
+  if(!price){toast("اكتب سعرًا صحيحًا",true);return}
+  if(!await ask("شراء من «"+cats[i]+"» بمبلغ "+money(price)+"؟"))return;
+  busy=true;opStart("جاري الشراء");
+  try{
+   const r=await mutate(()=>{
+    const a=DB.users[u.username];
+    if(a.balance<price)return {error:"رصيدك غير كافٍ"};
+    a.balance-=price;logAdd({k:"buy",u:a.username,cat:cats[i],amount:price});
+   });
+   if(r.error){opFail(r.error);return}
+   $("price"+i).value="";
+   opDone("تمت العملية","تم خصم "+money(price)+" من رصيدك");
+  }catch(e){opFail("حدث خطأ، حاول مرة أخرى")}
+  finally{busy=false}
+ },
+ async changePin(){
+  const u=curUser();if(!u)return;
+  const o=normalizeDigits($("oldPin").value),n=normalizeDigits($("newPin").value);
+  if(o!==String(u.pin)){msg("pinMsg","الرقم الحالي غير صحيح",true);return}
+  if(!/^\d{4,8}$/.test(n)){msg("pinMsg","الرقم الجديد من 4 إلى 8 أرقام",true);return}
+  await mutate(()=>{DB.users[u.username].pin=n});
+  $("oldPin").value=$("newPin").value="";
+  msg("pinMsg",remoteOk?"تم تغيير الرقم السري":"تم الحفظ على هذا الجهاز فقط — تعذرت المزامنة",!remoteOk);
+ },
+ async admin(arg){
+  const [field,op,el]=arg.split("|");
+  const target=$("target").value;
+  let amount;
+  if(field==="points")amount=Number($(el).value);
+  else{amount=toHalalas($(el).value);if(!amount){msg("adminMsg","اكتب مبلغًا صحيحًا",true);return}}
+  const label=field==="points"?amount+" نقطة":money(amount);
+  const name=DB.users[target].display_name;
+  if(busy)return;
+  if(!await ask((op==="add"?"زيادة ":"خصم ")+label+(op==="add"?" إلى ":" من ")+name+"؟"))return;
+  busy=true;opStart("جاري تنفيذ العملية","يرجى الانتظار...");
+  try{
+   const r=await mutate(()=>{
+    const u=DB.users[target];
+    if(op==="subtract"&&u[field]<amount)return {error:"المبلغ أكبر من المتوفر"};
+    u[field]+=op==="add"?amount:-amount;logAdd({k:"admin",u:target,field,op,amount});
+   });
+   if(r.error){opFail(r.error);msg("adminMsg",r.error,true);return}
+   if(field==="balance")$(el).value="";
+   clearMsg("adminMsg");
+   opDone("تمت العملية",(op==="add"?"تمت الزيادة على حساب ":"تم الخصم من حساب ")+name+": "+label);
+  }catch(e){opFail("حدث خطأ، حاول مرة أخرى")}
+  finally{busy=false}
+ },
+ async block(name){
+  const u=DB.users[name];if(!u)return;
+  if(busy)return;
+  const was=u.is_blocked;
+  if(!await ask((was?"تفعيل":"إيقاف")+" حساب "+u.display_name+"؟"))return;
+  busy=true;opStart(was?"جاري تفعيل الحساب":"جاري إيقاف الحساب");
+  try{
+   await mutate(()=>{
+    const x=DB.users[name];x.is_blocked=!x.is_blocked;
+    if(x.is_blocked)Object.keys(DB.sessions).forEach(t=>{if(DB.sessions[t].username===name)delete DB.sessions[t]});
+   });
+   opDone(was?"تم التفعيل":"تم الإيقاف","حساب "+u.display_name+(was?" نشط الآن":" موقوف الآن"));
+  }catch(e){opFail("حدث خطأ، حاول مرة أخرى")}
+  finally{busy=false}
+ },
+ async adminPin(){
+  const o=normalizeDigits($("adminOldPin").value),n=normalizeDigits($("adminNewPin").value);
+  if(o!==String(DB.mama.pin)){msg("adminPinMsg","الرقم الحالي غير صحيح",true);return}
+  if(!/^\d{4,8}$/.test(n)){msg("adminPinMsg","الرقم الجديد من 4 إلى 8 أرقام",true);return}
+  if(busy)return;
+  busy=true;opStart("جاري حفظ الرقم السري");
+  try{
+   await mutate(()=>{DB.mama.pin=n});
+   $("adminOldPin").value=$("adminNewPin").value="";
+   clearMsg("adminPinMsg");
+   opDone("تم الحفظ","تم تغيير رقم ماما السري");
+  }catch(e){opFail("حدث خطأ، حاول مرة أخرى")}
+  finally{busy=false}
+ },
+ async setUserPin(){
+  const name=$("pinTarget").value,n=normalizeDigits($("userNewPin").value);
+  if(!/^\d{4,8}$/.test(n)){msg("userPinMsg","الرقم الجديد من 4 إلى 8 أرقام",true);return}
+  if(busy)return;
+  busy=true;opStart("جاري حفظ الرقم السري");
+  try{
+   await mutate(()=>{
+    DB.users[name].pin=n;
+    Object.keys(DB.sessions).forEach(t=>{if(DB.sessions[t].username===name)delete DB.sessions[t]});
+   });
+   $("userNewPin").value="";
+   clearMsg("userPinMsg");
+   opDone("تم الحفظ","تم تغيير الرقم السري وإخراج الحساب من الأجهزة");
+  }catch(e){opFail("حدث خطأ، حاول مرة أخرى")}
+  finally{busy=false}
+ },
+ backup(){
+  const blob=new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="family-bank-backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast("تم تنزيل النسخة الاحتياطية");
+ },
+ enablePush(out){return subscribePush(true,out)},
+ async pushPromptYes(){
+  const ok=await subscribePush(true,"pushOvMsg");
+  if(ok)setTimeout(()=>$("pushOv").classList.add("hidden"),1300);
+ },
+ pushPromptLater(){
+  store.set("push_prompt_later",String(Date.now()));
+  $("pushOv").classList.add("hidden");
+ },
+ closeOp(){opClose()}
+};
 
-$("list").addEventListener("click",async e=>{
- const b=e.target.closest("button[data-id]");if(!b)return;
- if(!confirm("حذف هذا الإشعار؟"))return;
- b.disabled=true;
- try{
-  const {error}=await sb.from("announcements").delete().eq("id",b.dataset.id);
-  if(error)throw error;
-  loadList();
- }catch(err){alert("تعذر الحذف: "+errText(err));b.disabled=false}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-act]");if(!b)return;
+ const f=actions[b.dataset.act];
+ if(f)Promise.resolve(f(b.dataset.arg,b)).catch(err=>{console.error(err);toast("حدث خطأ غير متوقع",true)});
 });
-$("loginBtn").addEventListener("click",login);
-$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
-$("sendBtn").addEventListener("click",send);
-$("text").addEventListener("input",()=>{$("cnt").textContent=$("text").value.length});
+$("loginType").addEventListener("change",()=>$("userBox").classList.toggle("hidden",$("loginType").value==="admin"));
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")actions.login()});
+$("logoutPin").addEventListener("keydown",e=>{if(e.key==="Enter")actions.logoutConfirm()});
+
+/* مربعات خفيفة بحركة بطيئة */
+function buildFx(){
+ const f=$("fx");if(!f)return;
+ const n=15;
+ for(let i=0;i<n;i++){
+  const e=document.createElement("span");e.className="fx-d";
+  const sz=22+Math.random()*26,dur=55+Math.random()*35;
+  e.innerHTML='<svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true"><rect x="9" y="9" width="22" height="22" rx="3" transform="rotate(45 20 20)" fill="none" stroke="#2c9a68" stroke-width="2.2"/></svg>';
+  e.style.cssText="left:"+(4+(i*(92/n))+Math.random()*6).toFixed(1)+"%;width:"+sz.toFixed(0)+"px;height:"+sz.toFixed(0)+"px;animation-duration:"+dur.toFixed(0)+"s;animation-delay:-"+(Math.random()*dur).toFixed(0)+"s";
+  f.appendChild(e);
+ }
+}
+
+/* مزامنة لحظية */
+function refreshFromRemote(){
+ pull().then(()=>{if(session())enter();else if(token){token="";store.del("family_token");showLogin()}});
+}
+if(bc)bc.onmessage=()=>{
+ try{const r=store.get(DB_KEY);if(r)DB=JSON.parse(r)}catch(e){}
+ if(session())enter();
+};
+addEventListener("online",refreshFromRemote);
+addEventListener("offline",()=>setLive("err","غير متصل بالإنترنت"));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshFromRemote()});
+
+function hideSplash(){
+ const s=$("splash");if(!s)return;
+ s.style.opacity="0";s.style.pointerEvents="none";
+ setTimeout(()=>s.remove(),400);
+}
+async function start(){
+ const started=Date.now();
+ setTimeout(hideSplash,8000); /* حد أقصى حتى لو تعطل الاتصال */
+ try{await boot()}
+ finally{
+  const wait=Math.max(0,700-(Date.now()-started));
+  setTimeout(hideSplash,wait);
+ }
+}
+async function boot(){
+ dbInit();buildStatic();buildFx();
+ if(!sb)setLive("err","مكتبة Supabase لم تُحمَّل — تأكد من الإنترنت");
+ else{
+  await pull();
+  try{
+   sb.channel("bank-sync")
+    .on("postgres_changes",{event:"*",schema:"public",table:"bank"},()=>{if(!selfOp)refreshFromRemote()})
+    .subscribe();
+  }catch(e){}
+  setInterval(()=>{if(!document.hidden&&!busy)refreshFromRemote()},20000);
+ }
+ silentPush();
+ if(session())enter();else showLogin();
+}
+/* منع السحب لتحديث الصفحة عند أعلى الصفحة */
+let touchY=0;
+document.addEventListener("touchstart",e=>{touchY=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchmove",e=>{
+ const top=window.scrollY||document.documentElement.scrollTop||0;
+ if(top<=0&&e.touches[0].clientY>touchY&&e.cancelable)e.preventDefault();
+},{passive:false});
+start();
 })();
 </script>
 </body>
